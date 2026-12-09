@@ -1,0 +1,10 @@
+{
+  "id": "ai-pulse",
+  "name": "Điểm tin & Xu hướng AI",
+  "version": "0.3.1",
+  "description": "Tổng hợp xu hướng và đột phá AI theo ngày/tuần/tháng từ Hugging Face Trending Papers, Papers With Code, Trendshift, GitHub Trending, Hacker News AI và blog/báo công nghệ (OpenAI, DeepMind, Simon Willison, TechCrunch, The Verge, Ars Technica…), hỗ trợ chọn agent & model để tóm tắt và lưu mục hay vào inbox/.",
+  "icon": "pulse",
+  "permissions": ["net", "write:inbox"],
+  "server": "server.mjs",
+  "ui": "ui/index.html"
+}
