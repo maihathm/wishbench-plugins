@@ -1,0 +1,22 @@
+{
+  "id": "reading-habit",
+  "name": "Thói quen đọc",
+  "version": "1.0.0",
+  "description": "Xem lịch đọc và chọn bài tiếp theo.",
+  "icon": "book",
+  "permissions": [
+    "read:papers"
+  ],
+  "server": "server.mjs",
+  "ui": "ui/index.html",
+  "i18n": {
+    "en": {
+      "name": "Reading habit",
+      "description": "Explore reading dates and choose your next paper."
+    },
+    "vi": {
+      "name": "Thói quen đọc",
+      "description": "Xem lịch đọc và chọn bài tiếp theo."
+    }
+  }
+}

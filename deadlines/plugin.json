@@ -1,0 +1,20 @@
+{
+  "id": "deadlines",
+  "name": "Hạn chót",
+  "version": "1.0.0",
+  "description": "Lịch nộp bài theo múi giờ, có thể xuất lịch.",
+  "icon": "clock",
+  "permissions": [],
+  "server": "server.mjs",
+  "ui": "ui/index.html",
+  "i18n": {
+    "en": {
+      "name": "Deadlines",
+      "description": "Submission dates with time zones and calendar export."
+    },
+    "vi": {
+      "name": "Hạn chót",
+      "description": "Lịch nộp bài theo múi giờ, có thể xuất lịch."
+    }
+  }
+}

@@ -1,0 +1,16 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { randomUUID } from 'node:crypto';
+
+// Publish complete bytes exactly once, even if a user creates the target during a save.
+export async function saveInbox(ctx, id, text) {
+  if (!/^[a-z0-9-]{1,64}$/i.test(id)) throw new Error('Mã mục không hợp lệ');
+  const dir = path.join(ctx.root, 'inbox'), file = 'ai-' + id + '.md';
+  await fs.mkdir(dir, { recursive: true });
+  const tmp = path.join(dir, '.ai-' + randomUUID() + '.tmp');
+  await fs.writeFile(tmp, text, { flag: 'wx', mode: 0o600 });
+  try { await fs.link(tmp, path.join(dir, file)); }
+  catch (e) { if (e.code !== 'EEXIST') throw e; }
+  finally { await fs.unlink(tmp); }
+  return 'inbox/' + file;
+}

@@ -1,0 +1,72 @@
+const messages = {
+  "en": {
+    "Có lỗi khi xử lý": "Couldn’t complete this action",
+    "35 ngày gần nhất, dựa trên ngày đọc cuối ghi trong mỗi bài.": "Last 35 days, using each paper’s recorded last-read date.",
+    "Thư viện": "Library",
+    "Mở bài": "Open paper",
+    "Năm xuất bản": "Publication years",
+    "Đã đọc": "Read",
+    "Đọc tiếp": "Read next",
+    "Đang đọc": "Reading",
+    "Thói quen đọc": "Reading habit",
+    "Chưa đọc": "Unread",
+    "Thư viện còn trống.": "Your library is empty.",
+    "Chuỗi ngày đọc": "Reading streak (days)"
+  },
+  "zh-CN": {
+    "Có lỗi khi xử lý": "无法完成操作",
+    "35 ngày gần nhất, dựa trên ngày đọc cuối ghi trong mỗi bài.": "最近 35 天，根据每篇论文记录的最后阅读日期统计。",
+    "Thư viện": "文献库",
+    "Mở bài": "打开论文",
+    "Năm xuất bản": "发表年份",
+    "Đã đọc": "已读",
+    "Đọc tiếp": "接下来读什么",
+    "Đang đọc": "在读",
+    "Thói quen đọc": "阅读习惯",
+    "Chưa đọc": "未读",
+    "Thư viện còn trống.": "文献库为空。",
+    "Chuỗi ngày đọc": "连续阅读天数"
+  },
+  "ja": {
+    "Có lỗi khi xử lý": "操作を完了できませんでした",
+    "35 ngày gần nhất, dựa trên ngày đọc cuối ghi trong mỗi bài.": "各論文の最終閲覧日に基づく直近35日間の記録。",
+    "Thư viện": "ライブラリ",
+    "Mở bài": "論文を開く",
+    "Năm xuất bản": "出版年",
+    "Đã đọc": "既読",
+    "Đọc tiếp": "次に読む",
+    "Đang đọc": "読書中",
+    "Thói quen đọc": "読書習慣",
+    "Chưa đọc": "未読",
+    "Thư viện còn trống.": "ライブラリは空です。",
+    "Chuỗi ngày đọc": "連続読書日数"
+  },
+  "ko": {
+    "Có lỗi khi xử lý": "작업을 완료할 수 없습니다",
+    "35 ngày gần nhất, dựa trên ngày đọc cuối ghi trong mỗi bài.": "각 논문의 마지막 읽기 날짜를 기준으로 한 최근 35일입니다.",
+    "Thư viện": "라이브러리",
+    "Mở bài": "논문 열기",
+    "Năm xuất bản": "출판 연도",
+    "Đã đọc": "읽음",
+    "Đọc tiếp": "다음에 읽을 논문",
+    "Đang đọc": "읽는 중",
+    "Thói quen đọc": "읽기 습관",
+    "Chưa đọc": "읽지 않음",
+    "Thư viện còn trống.": "라이브러리가 비어 있습니다.",
+    "Chuỗi ngày đọc": "연속 읽기 일수"
+  },
+  "es": {
+    "Có lỗi khi xử lý": "No se pudo completar la acción",
+    "35 ngày gần nhất, dựa trên ngày đọc cuối ghi trong mỗi bài.": "Últimos 35 días según la última lectura registrada de cada artículo.",
+    "Thư viện": "Biblioteca",
+    "Mở bài": "Abrir artículo",
+    "Năm xuất bản": "Años de publicación",
+    "Đã đọc": "Leído",
+    "Đọc tiếp": "Próximas lecturas",
+    "Đang đọc": "En lectura",
+    "Thói quen đọc": "Hábitos de lectura",
+    "Chưa đọc": "Sin leer",
+    "Thư viện còn trống.": "Tu biblioteca está vacía.",
+    "Chuỗi ngày đọc": "Racha de lectura (días)"
+  }
+};

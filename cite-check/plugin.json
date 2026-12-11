@@ -1,0 +1,24 @@
+{
+  "id": "cite-check",
+  "name": "Kiểm tra trích dẫn",
+  "version": "1.0.0",
+  "description": "Đối chiếu mã trích dẫn trong ghi chú và bản thảo với thư viện.",
+  "icon": "book",
+  "permissions": [
+    "read:blog",
+    "read:notes",
+    "read:papers"
+  ],
+  "server": "server.mjs",
+  "ui": "ui/index.html",
+  "i18n": {
+    "en": {
+      "name": "Citation check",
+      "description": "Check identifiers in notes and drafts against your papers."
+    },
+    "vi": {
+      "name": "Kiểm tra trích dẫn",
+      "description": "Đối chiếu mã trích dẫn trong ghi chú và bản thảo với thư viện."
+    }
+  }
+}

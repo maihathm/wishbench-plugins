@@ -1,0 +1,25 @@
+* { box-sizing: border-box }
+body { margin: 0; padding: 14px; background: var(--surface); color: var(--text); font: 14px/1.55 var(--font, system-ui) }
+main { max-width: 78ch; margin-inline: auto }
+header { border-bottom: 1px solid var(--border); margin-bottom: 12px }
+h1 { font-size: 1.28rem; margin: 0 0 8px }
+h2 { font-size: 1.02rem; margin: 16px 0 6px }
+section:empty, form:empty, [hidden] { display: none !important }
+#controls, .actions, form, .fields { display: flex; gap: 8px; align-items: end; flex-wrap: wrap }
+.field { display: grid; gap: 3px; min-width: 0; max-width: 100% }
+label { color: var(--muted) }
+input, select, textarea, button { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; min-height: 38px; max-width: 100% }
+button { cursor: pointer }
+button:hover, summary:hover { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+article { border-bottom: 1px solid var(--border); padding: 9px 0; overflow-wrap: anywhere }
+article strong, article small { display: block }
+small, #status, .detail { color: var(--muted) }
+#status { margin: 8px 0 }
+#status:empty { margin: 0 }
+#status.error { color: var(--text); border-inline-start: 3px solid var(--accent); padding-inline-start: 8px }
+.actions { margin-top: 5px }
+pre, textarea { white-space: pre-wrap; overflow-wrap: anywhere }
+summary { cursor: pointer; padding: 6px 0 }
+details { margin-block: 8px }
+@media (max-width: 480px) { body { padding: 10px } button, select, input { min-height: 44px } }

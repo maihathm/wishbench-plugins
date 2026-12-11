@@ -1,0 +1,22 @@
+{
+  "id": "writing-stats",
+  "name": "Tiến độ bản thảo",
+  "version": "1.0.0",
+  "description": "Đếm từ trong bản thảo và theo dõi tiến độ hằng ngày.",
+  "icon": "folder",
+  "permissions": [
+    "read:blog"
+  ],
+  "server": "server.mjs",
+  "ui": "ui/index.html",
+  "i18n": {
+    "en": {
+      "name": "Draft progress",
+      "description": "Measure draft length and keep daily word counts."
+    },
+    "vi": {
+      "name": "Tiến độ bản thảo",
+      "description": "Đếm từ trong bản thảo và theo dõi tiến độ hằng ngày."
+    }
+  }
+}

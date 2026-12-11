@@ -1,0 +1,22 @@
+{
+  "id": "experiment-board",
+  "name": "Kết quả thí nghiệm",
+  "version": "1.0.0",
+  "description": "So sánh kết quả đã ghi nhận giữa các dự án.",
+  "icon": "flask",
+  "permissions": [
+    "read:research"
+  ],
+  "server": "server.mjs",
+  "ui": "ui/index.html",
+  "i18n": {
+    "en": {
+      "name": "Experiment outcomes",
+      "description": "Compare reported results across research pipelines."
+    },
+    "vi": {
+      "name": "Kết quả thí nghiệm",
+      "description": "So sánh kết quả đã ghi nhận giữa các dự án."
+    }
+  }
+}

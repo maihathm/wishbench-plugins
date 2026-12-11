@@ -1,0 +1,22 @@
+{
+  "id": "note-tasks",
+  "name": "Việc trong ghi chú",
+  "version": "1.0.0",
+  "description": "Ô chưa đánh dấu trong Markdown, kèm tệp và số dòng.",
+  "icon": "folder",
+  "permissions": [
+    "read:notes"
+  ],
+  "server": "server.mjs",
+  "ui": "ui/index.html",
+  "i18n": {
+    "en": {
+      "name": "Note tasks",
+      "description": "Open Markdown checkboxes with their file and line."
+    },
+    "vi": {
+      "name": "Việc trong ghi chú",
+      "description": "Ô chưa đánh dấu trong Markdown, kèm tệp và số dòng."
+    }
+  }
+}

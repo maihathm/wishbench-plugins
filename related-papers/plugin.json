@@ -1,0 +1,22 @@
+{
+  "id": "related-papers",
+  "name": "Bài liên quan",
+  "version": "1.0.0",
+  "description": "Tìm các bài liên quan trong thư viện và xem lý do.",
+  "icon": "book",
+  "permissions": [
+    "read:papers"
+  ],
+  "server": "server.mjs",
+  "ui": "ui/index.html",
+  "i18n": {
+    "en": {
+      "name": "Related papers",
+      "description": "Find related papers in your library and see why they match."
+    },
+    "vi": {
+      "name": "Bài liên quan",
+      "description": "Tìm các bài liên quan trong thư viện và xem lý do."
+    }
+  }
+}

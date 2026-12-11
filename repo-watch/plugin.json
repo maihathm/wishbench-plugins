@@ -1,0 +1,25 @@
+{
+  "id": "repo-watch",
+  "name": "Theo dõi kho mã",
+  "version": "1.0.0",
+  "description": "Theo dõi bản phát hành và số sao từ bộ nhớ đệm.",
+  "icon": "pulse",
+  "permissions": [
+    "net"
+  ],
+  "server": "server.mjs",
+  "ui": "ui/index.html",
+  "i18n": {
+    "en": {
+      "name": "Repository watch",
+      "description": "Track release tags and star counts from a local cache."
+    },
+    "vi": {
+      "name": "Theo dõi kho mã",
+      "description": "Theo dõi bản phát hành và số sao từ bộ nhớ đệm."
+    }
+  },
+  "hosts": [
+    "api.github.com"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "note-cards",
+  "name": "Thẻ ôn tập",
+  "version": "1.0.0",
+  "description": "Ôn tập các thẻ đã đánh dấu trong ghi chú Markdown.",
+  "icon": "brain",
+  "permissions": [
+    "read:notes"
+  ],
+  "server": "server.mjs",
+  "ui": "ui/index.html",
+  "i18n": {
+    "en": {
+      "name": "Note cards",
+      "description": "Review flashcards you marked in Markdown notes."
+    },
+    "vi": {
+      "name": "Thẻ ôn tập",
+      "description": "Ôn tập các thẻ đã đánh dấu trong ghi chú Markdown."
+    }
+  }
+}
