@@ -1,0 +1,458 @@
+{
+  "version": 1,
+  "plugins": [
+    {
+      "id": "ai-pulse",
+      "name": "Điểm tin AI",
+      "description": "Đọc, lọc và lưu tin AI từ các nguồn đã duyệt.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "ai-pulse",
+      "version": "0.4.0",
+      "permissions": [
+        "net",
+        "write:inbox"
+      ],
+      "sha256": "4f3b162f723b5d2582732aabfd0112632dec8d68a96522619dd06c1f059ad544",
+      "i18n": {
+        "en": {
+          "name": "AI Pulse",
+          "description": "Read, filter and save AI news from approved sources."
+        },
+        "vi": {
+          "name": "Điểm tin AI",
+          "description": "Đọc, lọc và lưu tin AI từ các nguồn đã duyệt."
+        },
+        "zh-CN": {
+          "name": "AI 速递",
+          "description": "阅读、筛选并保存来自已批准来源的 AI 新闻。"
+        },
+        "ja": {
+          "name": "AIニュース",
+          "description": "承認済みの配信元から AI ニュースを読み、絞り込み、保存します。"
+        },
+        "ko": {
+          "name": "AI 소식",
+          "description": "승인된 출처의 AI 뉴스를 읽고 필터링하고 저장합니다."
+        },
+        "es": {
+          "name": "Actualidad de IA",
+          "description": "Lee, filtra y guarda noticias de IA de fuentes aprobadas."
+        }
+      },
+      "hosts": [
+        "hn.algolia.com",
+        "huggingface.co",
+        "paperswithcode.co",
+        "trendshift.io",
+        "github.com",
+        "openai.com",
+        "deepmind.google",
+        "simonwillison.net",
+        "techcrunch.com",
+        "www.theverge.com",
+        "arstechnica.com"
+      ]
+    },
+    {
+      "id": "cite-check",
+      "name": "Kiểm tra trích dẫn",
+      "description": "Đối chiếu mã trích dẫn trong ghi chú và bản thảo với thư viện.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "cite-check",
+      "version": "1.0.0",
+      "permissions": [
+        "read:blog",
+        "read:notes",
+        "read:papers"
+      ],
+      "sha256": "cb8aee1c93fe9c67c783c3fccf04e1a466fd912addbdd36ef5980fc1665be2ed",
+      "i18n": {
+        "en": {
+          "name": "Citation check",
+          "description": "Check identifiers in notes and drafts against your papers."
+        },
+        "vi": {
+          "name": "Kiểm tra trích dẫn",
+          "description": "Đối chiếu mã trích dẫn trong ghi chú và bản thảo với thư viện."
+        },
+        "zh-CN": {
+          "name": "引用检查",
+          "description": "在笔记和草稿中查找缺失或未读的引用。"
+        },
+        "ja": {
+          "name": "引用チェック",
+          "description": "ノートと下書きから、未登録または未読の引用文献を探します。"
+        },
+        "ko": {
+          "name": "인용 검사",
+          "description": "노트와 초안에서 누락되었거나 읽지 않은 인용 문헌을 찾습니다."
+        },
+        "es": {
+          "name": "Revisión de citas",
+          "description": "Busca citas ausentes o pendientes de lectura en notas y borradores."
+        }
+      },
+      "hosts": []
+    },
+    {
+      "id": "deadlines",
+      "name": "Hạn chót",
+      "description": "Lịch nộp bài theo múi giờ, có thể xuất lịch.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "deadlines",
+      "version": "1.0.0",
+      "permissions": [],
+      "sha256": "ff5a2a1c06ff9607e57e17494849e35f321d9af58b14a6abdf8fd81e7e00b36c",
+      "i18n": {
+        "en": {
+          "name": "Deadlines",
+          "description": "Submission dates with time zones and calendar export."
+        },
+        "vi": {
+          "name": "Hạn chót",
+          "description": "Lịch nộp bài theo múi giờ, có thể xuất lịch."
+        },
+        "zh-CN": {
+          "name": "截止日期",
+          "description": "跟踪会议截止日期并导出日历。"
+        },
+        "ja": {
+          "name": "締切",
+          "description": "会議の締め切りを管理し、カレンダーに書き出します。"
+        },
+        "ko": {
+          "name": "마감 일정",
+          "description": "학회 마감일을 관리하고 달력으로 내보냅니다."
+        },
+        "es": {
+          "name": "Plazos",
+          "description": "Gestiona los plazos de congresos y exporta el calendario."
+        }
+      },
+      "hosts": []
+    },
+    {
+      "id": "experiment-board",
+      "name": "Kết quả thí nghiệm",
+      "description": "So sánh kết quả đã ghi nhận giữa các dự án.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "experiment-board",
+      "version": "1.0.0",
+      "permissions": [
+        "read:research"
+      ],
+      "sha256": "74beea0b67bdae3d2083dc008cdd943d53f8c1ba507052aa7339a5b6402df085",
+      "i18n": {
+        "en": {
+          "name": "Experiment outcomes",
+          "description": "Compare reported results across research pipelines."
+        },
+        "vi": {
+          "name": "Kết quả thí nghiệm",
+          "description": "So sánh kết quả đã ghi nhận giữa các dự án."
+        },
+        "zh-CN": {
+          "name": "实验结果",
+          "description": "按项目查看实验结果和计算成本。"
+        },
+        "ja": {
+          "name": "実験結果",
+          "description": "プロジェクトごとの実験結果と計算コストを表示します。"
+        },
+        "ko": {
+          "name": "실험 결과",
+          "description": "프로젝트별 실험 결과와 연산 비용을 확인합니다."
+        },
+        "es": {
+          "name": "Resultados de experimentos",
+          "description": "Consulta resultados y costes de cómputo por proyecto."
+        }
+      },
+      "hosts": []
+    },
+    {
+      "id": "focus-timer",
+      "name": "Đồng hồ tập trung",
+      "description": "Hẹn giờ tập trung và xem tổng thời gian trong tuần.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "focus-timer",
+      "version": "1.0.0",
+      "permissions": [],
+      "sha256": "dedd25ea07ccf658c8dbe56dc730b5880ef08cd9a96915421c342f8f0d52e525",
+      "i18n": {
+        "en": {
+          "name": "Focus timer",
+          "description": "Time a focus session and review weekly totals."
+        },
+        "vi": {
+          "name": "Đồng hồ tập trung",
+          "description": "Hẹn giờ tập trung và xem tổng thời gian trong tuần."
+        },
+        "zh-CN": {
+          "name": "专注计时器",
+          "description": "为专注时段计时并查看每周总时长。"
+        },
+        "ja": {
+          "name": "集中タイマー",
+          "description": "集中セッションを計測し、週の合計時間を表示します。"
+        },
+        "ko": {
+          "name": "집중 타이머",
+          "description": "집중 세션을 측정하고 주간 합계를 봅니다."
+        },
+        "es": {
+          "name": "Temporizador de concentración",
+          "description": "Cronometra sesiones de concentración y consulta el total semanal."
+        }
+      },
+      "hosts": []
+    },
+    {
+      "id": "note-cards",
+      "name": "Thẻ ôn tập",
+      "description": "Ôn tập các thẻ đã đánh dấu trong ghi chú Markdown.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "note-cards",
+      "version": "1.0.0",
+      "permissions": [
+        "read:notes"
+      ],
+      "sha256": "1f3c249a0293e8803265410be745825cdf59e5734433c660d4b4ff462ae39856",
+      "i18n": {
+        "en": {
+          "name": "Note cards",
+          "description": "Review flashcards you marked in Markdown notes."
+        },
+        "vi": {
+          "name": "Thẻ ôn tập",
+          "description": "Ôn tập các thẻ đã đánh dấu trong ghi chú Markdown."
+        },
+        "zh-CN": {
+          "name": "笔记复习卡",
+          "description": "复习笔记中的问答卡片。"
+        },
+        "ja": {
+          "name": "ノートの暗記カード",
+          "description": "ノート内の質問と回答をカードで復習します。"
+        },
+        "ko": {
+          "name": "노트 복습 카드",
+          "description": "노트의 질문과 답을 카드로 복습합니다."
+        },
+        "es": {
+          "name": "Tarjetas de notas",
+          "description": "Repasa tarjetas de preguntas y respuestas de tus notas."
+        }
+      },
+      "hosts": []
+    },
+    {
+      "id": "note-tasks",
+      "name": "Việc trong ghi chú",
+      "description": "Ô chưa đánh dấu trong Markdown, kèm tệp và số dòng.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "note-tasks",
+      "version": "1.0.0",
+      "permissions": [
+        "read:notes"
+      ],
+      "sha256": "414f34ac0dd03f9cd09f4da9275ade8ae0b13a6374597c3b96b0b201f60a6d89",
+      "i18n": {
+        "en": {
+          "name": "Note tasks",
+          "description": "Open Markdown checkboxes with their file and line."
+        },
+        "vi": {
+          "name": "Việc trong ghi chú",
+          "description": "Ô chưa đánh dấu trong Markdown, kèm tệp và số dòng."
+        },
+        "zh-CN": {
+          "name": "笔记任务",
+          "description": "列出笔记中未完成的任务和对应行号。"
+        },
+        "ja": {
+          "name": "ノートのタスク",
+          "description": "ノート内の未完了のタスクと行番号を一覧表示します。"
+        },
+        "ko": {
+          "name": "노트 작업",
+          "description": "노트의 미완료 작업과 줄 번호를 표시합니다."
+        },
+        "es": {
+          "name": "Tareas de notas",
+          "description": "Enumera las tareas pendientes de las notas con su número de línea."
+        }
+      },
+      "hosts": []
+    },
+    {
+      "id": "reading-habit",
+      "name": "Thói quen đọc",
+      "description": "Xem lịch đọc và chọn bài tiếp theo.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "reading-habit",
+      "version": "1.0.0",
+      "permissions": [
+        "read:papers"
+      ],
+      "sha256": "db854e90bc1201ff6f1f96b7e6d806fdb045cfc776b601d0d4bc2c94daad252e",
+      "i18n": {
+        "en": {
+          "name": "Reading habit",
+          "description": "Explore reading dates and choose your next paper."
+        },
+        "vi": {
+          "name": "Thói quen đọc",
+          "description": "Xem lịch đọc và chọn bài tiếp theo."
+        },
+        "zh-CN": {
+          "name": "阅读习惯",
+          "description": "查看阅读记录并选择下一篇论文。"
+        },
+        "ja": {
+          "name": "読書習慣",
+          "description": "読書履歴を確認し、次に読む論文を選びます。"
+        },
+        "ko": {
+          "name": "읽기 습관",
+          "description": "읽기 기록을 확인하고 다음 논문을 선택합니다."
+        },
+        "es": {
+          "name": "Hábitos de lectura",
+          "description": "Consulta el historial de lectura y elige el siguiente artículo."
+        }
+      },
+      "hosts": []
+    },
+    {
+      "id": "related-papers",
+      "name": "Bài liên quan",
+      "description": "Tìm các bài liên quan trong thư viện và xem lý do.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "related-papers",
+      "version": "1.0.0",
+      "permissions": [
+        "read:papers"
+      ],
+      "sha256": "be31e8fd4d874461a6f7d1cd1358ecabd41a38d94b0ed943fde1e8654d4d497d",
+      "i18n": {
+        "en": {
+          "name": "Related papers",
+          "description": "Find related papers in your library and see why they match."
+        },
+        "vi": {
+          "name": "Bài liên quan",
+          "description": "Tìm các bài liên quan trong thư viện và xem lý do."
+        },
+        "zh-CN": {
+          "name": "相关论文",
+          "description": "按标签、作者和术语查找相关论文。"
+        },
+        "ja": {
+          "name": "関連論文",
+          "description": "タグ、著者、用語から関連する論文を探します。"
+        },
+        "ko": {
+          "name": "관련 논문",
+          "description": "태그, 저자, 용어를 기준으로 관련 논문을 찾습니다."
+        },
+        "es": {
+          "name": "Artículos relacionados",
+          "description": "Encuentra artículos relacionados por etiquetas, autores y términos."
+        }
+      },
+      "hosts": []
+    },
+    {
+      "id": "repo-watch",
+      "name": "Theo dõi kho mã",
+      "description": "Theo dõi bản phát hành và số sao từ bộ nhớ đệm.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "repo-watch",
+      "version": "1.0.0",
+      "permissions": [
+        "net"
+      ],
+      "sha256": "0a52792188ae52967f82bdee67feb22adc915598dae675640291504658b80994",
+      "i18n": {
+        "en": {
+          "name": "Repository watch",
+          "description": "Track release tags and star counts from a local cache."
+        },
+        "vi": {
+          "name": "Theo dõi kho mã",
+          "description": "Theo dõi bản phát hành và số sao từ bộ nhớ đệm."
+        },
+        "zh-CN": {
+          "name": "仓库追踪",
+          "description": "跟踪 GitHub 仓库的星标数和发布版本。"
+        },
+        "ja": {
+          "name": "リポジトリウォッチ",
+          "description": "GitHub リポジトリのスター数とリリースを追跡します。"
+        },
+        "ko": {
+          "name": "저장소 추적",
+          "description": "GitHub 저장소의 스타와 릴리스를 확인합니다."
+        },
+        "es": {
+          "name": "Seguimiento de repositorios",
+          "description": "Sigue las estrellas y las versiones de repositorios de GitHub."
+        }
+      },
+      "hosts": [
+        "api.github.com"
+      ]
+    },
+    {
+      "id": "writing-stats",
+      "name": "Tiến độ bản thảo",
+      "description": "Đếm từ trong bản thảo và theo dõi tiến độ hằng ngày.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "writing-stats",
+      "version": "1.0.0",
+      "permissions": [
+        "read:blog"
+      ],
+      "sha256": "705f37be81f4698decfa85985ff0d8b72db3f63d9c01d5c750b24bffde5de599",
+      "i18n": {
+        "en": {
+          "name": "Draft progress",
+          "description": "Measure draft length and keep daily word counts."
+        },
+        "vi": {
+          "name": "Tiến độ bản thảo",
+          "description": "Đếm từ trong bản thảo và theo dõi tiến độ hằng ngày."
+        },
+        "zh-CN": {
+          "name": "草稿进度",
+          "description": "统计草稿字数并跟踪写作目标。"
+        },
+        "ja": {
+          "name": "原稿の進捗",
+          "description": "下書きの語数を数え、執筆目標の進捗を確認します。"
+        },
+        "ko": {
+          "name": "초안 진행 상황",
+          "description": "초안의 단어 수를 세고 집필 목표를 추적합니다."
+        },
+        "es": {
+          "name": "Progreso de borradores",
+          "description": "Cuenta palabras en borradores y sigue tu objetivo de escritura."
+        }
+      },
+      "hosts": []
+    }
+  ]
+}

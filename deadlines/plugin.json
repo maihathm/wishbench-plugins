@@ -15,6 +15,22 @@
     "vi": {
       "name": "Hạn chót",
       "description": "Lịch nộp bài theo múi giờ, có thể xuất lịch."
+    },
+    "zh-CN": {
+      "name": "截止日期",
+      "description": "跟踪会议截止日期并导出日历。"
+    },
+    "ja": {
+      "name": "締切",
+      "description": "会議の締め切りを管理し、カレンダーに書き出します。"
+    },
+    "ko": {
+      "name": "마감 일정",
+      "description": "학회 마감일을 관리하고 달력으로 내보냅니다."
+    },
+    "es": {
+      "name": "Plazos",
+      "description": "Gestiona los plazos de congresos y exporta el calendario."
     }
   }
 }

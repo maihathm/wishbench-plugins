@@ -15,6 +15,22 @@
     "vi": {
       "name": "Đồng hồ tập trung",
       "description": "Hẹn giờ tập trung và xem tổng thời gian trong tuần."
+    },
+    "zh-CN": {
+      "name": "专注计时器",
+      "description": "为专注时段计时并查看每周总时长。"
+    },
+    "ja": {
+      "name": "集中タイマー",
+      "description": "集中セッションを計測し、週の合計時間を表示します。"
+    },
+    "ko": {
+      "name": "집중 타이머",
+      "description": "집중 세션을 측정하고 주간 합계를 봅니다."
+    },
+    "es": {
+      "name": "Temporizador de concentración",
+      "description": "Cronometra sesiones de concentración y consulta el total semanal."
     }
   }
 }

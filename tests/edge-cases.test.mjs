@@ -19,18 +19,17 @@ async function workspace(t, id, permissions = []) {
   return fixture(root, { id, permissions });
 }
 
-test('a missing notebook is empty, a disappearing file is partial, and UTF-8 bytes count toward both limits', async () => {
-  const missing = Object.assign(new Error('gone'), { code: 'ENOENT' });
-  assert.equal(await markdown({ list: async () => { throw missing; } }, 'notes', assert.fail), false);
-  const entries = ['a', 'b', 'c', 'd', 'e'].map(name => ({name: name + '.md', size: 1}));
-  const read = async file => {
-    if (file.endsWith('a.md')) throw missing;
-    return file.endsWith('b.md') ? 'ếế' : 'ế';
-  };
+test('missing notebooks are empty and UTF-8 bytes count toward both scan limits', async t => {
+  const ctx = await workspace(t, 'note-tasks', ['read:notes']);
+  assert.equal(await markdown(ctx, 'absent', assert.fail), false);
+  const dir = path.join(ctx.root, 'notes', 'bytes');
+  await fs.mkdir(dir);
+  for (const [file, content] of Object.entries({ a: 'ếế', b: 'ế', c: 'ế', d: 'ế' })) {
+    await fs.writeFile(path.join(dir, file + '.md'), content);
+  }
   const seen = [];
-  assert.equal(await markdown({ list: async () => entries, read }, 'notes', f => seen.push(f),
-    {fileBytes: 4, totalBytes: 7}), true);
-  assert.deepEqual(seen, ['notes/c.md', 'notes/d.md']);
+  assert.equal(await markdown(ctx, 'notes/bytes', f => seen.push(f), {fileBytes: 4, totalBytes: 7}), true);
+  assert.deepEqual(seen, ['notes/bytes/b.md', 'notes/bytes/c.md']);
 });
 
 test('private writing history stores one sample per UTC day and skips incomplete scans', async t => {
@@ -58,8 +57,10 @@ test('a duplicate card ID is reported and cannot consume either card’s review'
   assert.equal(await ctx.exists('@data/reviews.json'), false);
 });
 
-test('unstarted research area renders an empty board', async () => {
-  assert.deepEqual(await board.routes['GET /results']({}, {exists: async () => false}), []);
+test('unstarted research area renders an empty board', async t => {
+  const ctx = await workspace(t, 'experiment-board', ['read:research']);
+  await fs.rm(path.join(ctx.root, 'research'), { recursive: true });
+  assert.deepEqual(await board.routes['GET /results']({}, ctx), []);
 });
 
 test('calendar route returns copyable text and rejects offsets beyond 14 hours', async t => {

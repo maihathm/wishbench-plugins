@@ -149,5 +149,10 @@
 "Thư viện còn trống.": "Your library is empty.",
 "phút": "min",
 "từ": "words",
-"Chuỗi ngày đọc": "Reading streak (days)"
+"Chuỗi ngày đọc": "Reading streak (days)",
+"Vượt giới hạn xử lý dữ liệu": "Data exceeds the processing limit.",
+"Tệp không hợp lệ": "Expected a regular workspace file or directory.",
+"Từ khóa": "Keywords",
+"Đang bật": "Enabled",
+"Đã tắt": "Disabled"
 }

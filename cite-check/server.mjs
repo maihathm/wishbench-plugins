@@ -6,7 +6,10 @@ function ids(line) {
   for (const m of line.matchAll(/(?:arxiv\s*:\s*|arxiv\.org\/(?:abs|pdf)\/)(\d{4}\.\d{4,5}|[a-z-]+\/\d{7})(?:v\d+)?/gi)) out.add('arxiv:' + m[1].toLowerCase());
   for (const m of line.matchAll(/\b10\.\d{4,9}\/[-._;()/:A-Z0-9]+/gi)) {
     let doi = m[0].toLowerCase().replace(/[.,;:]+$/, '');
-    while (doi.endsWith(')') && (doi.match(/\)/g) || []).length > (doi.match(/\(/g) || []).length) doi = doi.slice(0, -1);
+    const extra = (doi.match(/\)/g) || []).length - (doi.match(/\(/g) || []).length;
+    let end = doi.length;
+    while (doi.length - end < extra && doi[end - 1] === ')') end--;
+    doi = doi.slice(0, end);
     out.add('doi:' + doi);
   }
   for (const m of line.matchAll(/(?<![\w.])@([a-z][\w:-]*|\d{4}-[\w-]+)/gi)) out.add('@' + m[1].toLowerCase());

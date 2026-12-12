@@ -18,6 +18,12 @@ export async function checkTranslations(root) {
     if (!await fs.stat(path.join(dir, 'plugin.json')).catch(() => null)) continue;
     const packed = (await fs.readFile(path.join(dir, 'ui/messages.js'), 'utf8')).replaceAll('\r\n', '\n');
     assert.equal(packed, await bundle(dir, dictionaries), e.name + ': run node tools/messages.mjs');
+    if (e.name === 'ai-pulse') {
+      const cli = await fs.readFile(path.join(dir, 'cli-messages.json'), 'utf8');
+      assert.equal(cli.replaceAll('\r\n', '\n'), await bundle(dir, dictionaries, { cli: true }));
+      const server = await fs.readFile(path.join(dir, 'server.mjs'), 'utf8');
+      for (const [, key] of server.matchAll(/\bcliText\('([^']+)'\)/g)) assert.ok(dictionaries.en[key], key);
+    }
     for (const file of ['app.js', 'view.js']) {
       const source = await fs.readFile(path.join(dir, 'ui', file), 'utf8');
       for (const match of source.matchAll(/\b(?:__|start)\(\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')/g)) {

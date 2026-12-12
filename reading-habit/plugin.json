@@ -17,6 +17,22 @@
     "vi": {
       "name": "Thói quen đọc",
       "description": "Xem lịch đọc và chọn bài tiếp theo."
+    },
+    "zh-CN": {
+      "name": "阅读习惯",
+      "description": "查看阅读记录并选择下一篇论文。"
+    },
+    "ja": {
+      "name": "読書習慣",
+      "description": "読書履歴を確認し、次に読む論文を選びます。"
+    },
+    "ko": {
+      "name": "읽기 습관",
+      "description": "읽기 기록을 확인하고 다음 논문을 선택합니다."
+    },
+    "es": {
+      "name": "Hábitos de lectura",
+      "description": "Consulta el historial de lectura y elige el siguiente artículo."
     }
   }
 }

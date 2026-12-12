@@ -13,5 +13,5 @@ start('Thói quen đọc', async () => {
   }
   row.append(heat, el('small', d.days[0].day + ' — ' + d.days.at(-1).day));
   $('#results').append(el('h2', __('Đọc tiếp')));
-  for (const r of d.next) card(r.title, '', button(__('Mở bài'), () => mynas.go('#/p/' + encodeURIComponent(r.slug))));
+  for (const r of d.next) card(r.title, '', button(__('Mở bài'), () => mynas.go('#/p/' + hubComponent(r.slug))));
 });

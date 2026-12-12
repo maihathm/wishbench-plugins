@@ -17,6 +17,22 @@
     "vi": {
       "name": "Kết quả thí nghiệm",
       "description": "So sánh kết quả đã ghi nhận giữa các dự án."
+    },
+    "zh-CN": {
+      "name": "实验结果",
+      "description": "按项目查看实验结果和计算成本。"
+    },
+    "ja": {
+      "name": "実験結果",
+      "description": "プロジェクトごとの実験結果と計算コストを表示します。"
+    },
+    "ko": {
+      "name": "실험 결과",
+      "description": "프로젝트별 실험 결과와 연산 비용을 확인합니다."
+    },
+    "es": {
+      "name": "Resultados de experimentos",
+      "description": "Consulta resultados y costes de cómputo por proyecto."
     }
   }
 }

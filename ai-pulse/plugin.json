@@ -18,6 +18,22 @@
     "vi": {
       "name": "Điểm tin AI",
       "description": "Đọc, lọc và lưu tin AI từ các nguồn đã duyệt."
+    },
+    "zh-CN": {
+      "name": "AI 速递",
+      "description": "阅读、筛选并保存来自已批准来源的 AI 新闻。"
+    },
+    "ja": {
+      "name": "AIニュース",
+      "description": "承認済みの配信元から AI ニュースを読み、絞り込み、保存します。"
+    },
+    "ko": {
+      "name": "AI 소식",
+      "description": "승인된 출처의 AI 뉴스를 읽고 필터링하고 저장합니다."
+    },
+    "es": {
+      "name": "Actualidad de IA",
+      "description": "Lee, filtra y guarda noticias de IA de fuentes aprobadas."
     }
   },
   "hosts": [

@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { library } from './library.mjs';
 const DAY = 86400000;
 function report(papers, today) {
-  const years = {}, states = {}, dates = new Map();
+  const years = Object.create(null), states = {}, dates = new Map();
   for (const p of papers) {
-    const year = String(p.year || '—'), status = ['reading', 'done', 'todo'].includes(p.status) ? p.status : 'todo';
+    const year = /^\d{4}$/.test(String(p.year)) ? String(p.year) : '—', status = ['reading', 'done', 'todo'].includes(p.status) ? p.status : 'todo';
     years[year] = (years[year] || 0) + 1; states[status] = (states[status] || 0) + 1;
     const day = String(p.last_read || '').slice(0, 10);
     if (/^\d{4}-\d\d-\d\d$/.test(day) && day <= today) dates.set(day, (dates.get(day) || 0) + 1);

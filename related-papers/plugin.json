@@ -17,6 +17,22 @@
     "vi": {
       "name": "Bài liên quan",
       "description": "Tìm các bài liên quan trong thư viện và xem lý do."
+    },
+    "zh-CN": {
+      "name": "相关论文",
+      "description": "按标签、作者和术语查找相关论文。"
+    },
+    "ja": {
+      "name": "関連論文",
+      "description": "タグ、著者、用語から関連する論文を探します。"
+    },
+    "ko": {
+      "name": "관련 논문",
+      "description": "태그, 저자, 용어를 기준으로 관련 논문을 찾습니다."
+    },
+    "es": {
+      "name": "Artículos relacionados",
+      "description": "Encuentra artículos relacionados por etiquetas, autores y términos."
     }
   }
 }

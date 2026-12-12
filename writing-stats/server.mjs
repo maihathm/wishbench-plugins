@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { markdown } from './markdown.mjs';
-import { locked, readState } from './state.mjs';
+import { locked, readState, writeState } from './state.mjs';
 
 const segmenter = new Intl.Segmenter(undefined, { granularity: 'word' });
 function words(text) {
@@ -14,7 +14,12 @@ function words(text) {
   }
   return count;
 }
-const state = ctx => readState(ctx, '@data/writing.json', { goal: 0, history: [] });
+async function state(ctx) {
+  const data = await readState(ctx, '@data/writing.json', { goal: 0, history: [] });
+  if (!Number.isSafeInteger(data?.goal) || data.goal < 0 || !Array.isArray(data.history)
+    || data.history.some(r => !/^\d{4}-\d\d-\d\d$/.test(r?.day) || !Number.isSafeInteger(r.total) || r.total < 0)) throw new Error('Dữ liệu không hợp lệ');
+  return data;
+}
 async function stats(ctx) {
   return locked(ctx, async () => {
     const rows = [];
@@ -25,7 +30,7 @@ async function stats(ctx) {
     if (!partial && (last?.day !== day || last.total !== total)) {
       if (last?.day === day) last.total = total;
       else data.history.push({ day, total });
-      await ctx.writeJson('@data/writing.json', data);
+      await writeState(ctx, '@data/writing.json', data);
     }
     const daily = [...new Map(data.history.map(r => [r.day, r])).values()];
     return { rows, partial, total, goal: data.goal, history: daily.slice(-30) };
@@ -33,8 +38,8 @@ async function stats(ctx) {
 }
 function setGoal(ctx, raw) {
   const goal = Number(raw);
-  if (raw == null || raw === '' || !Number.isSafeInteger(goal) || goal < 0 || goal > 1e8) throw new Error('Mục tiêu không hợp lệ');
-  return locked(ctx, async () => { const data = await state(ctx); await ctx.writeJson('@data/writing.json', { ...data, goal }); return { goal }; });
+  if (!['number', 'string'].includes(typeof raw) || String(raw).trim() === '' || !Number.isSafeInteger(goal) || goal < 0 || goal > 1e8) throw new Error('Mục tiêu không hợp lệ');
+  return locked(ctx, async () => { const data = await state(ctx); await writeState(ctx, '@data/writing.json', { ...data, goal }); return { goal }; });
 }
 export default {
   routes: { 'GET /stats': (_, ctx) => stats(ctx), 'POST /goal': (r, ctx) => setGoal(ctx, r.body.goal) },

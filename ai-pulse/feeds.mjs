@@ -60,14 +60,14 @@ function extractGithubRepo(text) {
 // ---- 1. Parser Hugging Face Daily / Trending Papers API ----
 export function parseHfPapers(json) {
   const arr = Array.isArray(json) ? json : Array.isArray(json?.papers) ? json.papers : [];
-  return arr.map((row) => {
+  return arr.slice(0, 60).map((row) => {
     const p = row?.paper || row || {};
     const arxivId = String(p.id || row?.id || '').replace(/v\d+$/, '').trim();
     const title = String(p.title || row?.title || '').replace(/\s+/g, ' ').trim();
     if (!title) return null;
     const summary = String(p.ai_summary || row?.summary || p.summary || '').replace(/\s+/g, ' ').trim().slice(0, 1200);
     const authors = Array.isArray(p.authors)
-      ? p.authors.map((a) => (typeof a === 'string' ? a : a?.name || '')).filter(Boolean).slice(0, 6)
+      ? p.authors.slice(0, 6).map((a) => (typeof a === 'string' ? a : a?.name || '')).filter(Boolean).slice(0, 6)
       : [];
     const upvotes = Number(row?.upvotes ?? p.upvotes ?? 0) || 0;
     const comments = Number(row?.numComments ?? row?.comments ?? 0) || 0;
@@ -97,13 +97,13 @@ export function parsePwcPapers(body, isJson = true) {
     if (typeof body === 'string') { try { j = JSON.parse(body); } catch { j = null; } }
     const rows = Array.isArray(j?.results) ? j.results : Array.isArray(j) ? j : [];
     if (rows.length) {
-      return rows.map((p) => {
+      return rows.slice(0, 60).map((p) => {
         const title = String(p.title || '').replace(/\s+/g, ' ').trim();
         if (!title) return null;
         const arxivId = String(p.arxiv_id || extractArxivId(p.url_abs || p.url_pdf || '')).replace(/v\d+$/, '').trim();
         const url = p.url_abs || (p.id ? `https://paperswithcode.co/paper/${p.id}` : 'https://paperswithcode.co/');
         const summary = String(p.abstract || p.summary || '').replace(/\s+/g, ' ').trim().slice(0, 1200);
-        const authors = Array.isArray(p.authors) ? p.authors.map((a) => (typeof a === 'string' ? a : a?.name || '')).filter(Boolean).slice(0, 6) : [];
+        const authors = Array.isArray(p.authors) ? p.authors.slice(0, 6).map((a) => (typeof a === 'string' ? a : a?.name || '')).filter(Boolean).slice(0, 6) : [];
         const stars = Number(p.stars ?? p.github_stars ?? p.repository?.stars ?? 0) || 0;
         const githubUrl = p.repository?.url || p.repo_url || extractGithubRepo(summary);
         return {
@@ -282,7 +282,7 @@ export function parseGithubTrending(html, since = 'weekly') {
 // ---- 5. Parser Hacker News Algolia API (lọc tin AI, Claude, LLM, Tesla FSD, đột phá) ----
 export function parseHnAlgolia(json, { filterAi = true } = {}) {
   const hits = Array.isArray(json?.hits) ? json.hits : [];
-  return hits.map((h) => {
+  return hits.slice(0, 60).map((h) => {
     const title = String(h.title || '').replace(/\s+/g, ' ').trim();
     if (!title) return null;
     const storyUrl = h.url && /^https?:\/\//i.test(h.url) ? h.url : `https://news.ycombinator.com/item?id=${h.objectID}`;
@@ -327,15 +327,15 @@ function atomLink(entry) {
 
 export function parseFeed(text, src) {
   const s = String(text || '').trim();
-  if (!s) return [];
+  if (!s) throw new Error('Dữ liệu không hợp lệ');
   const sourceId = src.id || 'custom';
   const sourceName = src.name || 'RSS';
   const category = src.category || 'news';
 
   if (s.startsWith('{')) {
-    let j;
-    try { j = JSON.parse(s); } catch { return []; }
-    const list = Array.isArray(j.items) ? j.items : [];
+    const j = JSON.parse(s);
+    if (!Array.isArray(j?.items)) throw new Error('Dữ liệu không hợp lệ');
+    const list = j.items;
     return list.slice(0, 25).map((it) => {
       const title = stripHtml(it.title || '').replace(/\s+/g, ' ').trim();
       const summary = stripHtml(it.summary || it.content_text || it.content_html || '').slice(0, 1000);
@@ -359,7 +359,9 @@ export function parseFeed(text, src) {
   }
 
   if (/<item[\s>]/i.test(s)) {
-    return [...s.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].slice(0, 25).map(([, e]) => {
+    const entries = s.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi).take(25).toArray();
+    if (!entries.length) throw new Error('Dữ liệu không hợp lệ');
+    return entries.map(([, e]) => {
       const title = stripHtml(firstTag(e, ['title'])).replace(/\s+/g, ' ').trim();
       const summary = stripHtml(firstTag(e, ['description', 'content:encoded', 'summary'])).slice(0, 1000);
       const url = stripHtml(firstTag(e, ['link', 'guid'])).trim();
@@ -384,7 +386,9 @@ export function parseFeed(text, src) {
   }
 
   if (/<entry[\s>]/i.test(s)) {
-    return [...s.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi)].slice(0, 25).map(([, e]) => {
+    const entries = s.matchAll(/<entry\b[^>]*>([\s\S]*?)<\/entry>/gi).take(25).toArray();
+    if (!entries.length) throw new Error('Dữ liệu không hợp lệ');
+    return entries.map(([, e]) => {
       const title = stripHtml(firstTag(e, ['title'])).replace(/\s+/g, ' ').trim();
       const summary = stripHtml(firstTag(e, ['summary', 'content'])).slice(0, 1000);
       const url = atomLink(e);
@@ -409,5 +413,6 @@ export function parseFeed(text, src) {
     }).filter(Boolean);
   }
 
-  return [];
+  if (/<(?:rss|feed|rdf:RDF)\b[^>]*>/i.test(s) && /<\/(?:rss|feed|rdf:RDF)>/i.test(s)) return [];
+  throw new Error('Dữ liệu không hợp lệ');
 }

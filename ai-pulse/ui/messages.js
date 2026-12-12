@@ -26,6 +26,7 @@ const messages = {
     "URL không hợp lệ": "Invalid URL.",
     "Cấu hình nguồn không hợp lệ": "Invalid feed configuration.",
     "Mã mục không hợp lệ": "Invalid item ID.",
+    "Dữ liệu không hợp lệ": "Invalid response data.",
     "Kho tin không hợp lệ": "Invalid story archive.",
     "Trạng thái không hợp lệ": "Invalid story status.",
     "Không có mục này": "Item not found.",
@@ -63,7 +64,12 @@ const messages = {
     "Tóm tắt kết quả": "Summarize results",
     "Quá nhiều lần chuyển hướng": "Too many redirects.",
     "Nguồn phải dùng HTTPS trên máy chủ đã duyệt": "Use an HTTPS feed on an approved host.",
-    "Tối đa 35 nguồn": "Use at most 35 sources."
+    "Tối đa 35 nguồn": "Use at most 35 sources.",
+    "Vượt giới hạn xử lý dữ liệu": "Data exceeds the processing limit.",
+    "Tệp không hợp lệ": "Expected a regular workspace file or directory.",
+    "Từ khóa": "Keywords",
+    "Đang bật": "Enabled",
+    "Đã tắt": "Disabled"
   },
   "zh-CN": {
     "24 giờ": "24 小时",
@@ -92,6 +98,7 @@ const messages = {
     "URL không hợp lệ": "网址无效。",
     "Cấu hình nguồn không hợp lệ": "订阅源配置无效。",
     "Mã mục không hợp lệ": "条目编号无效。",
+    "Dữ liệu không hợp lệ": "响应数据无效。",
     "Kho tin không hợp lệ": "资讯存档无效。",
     "Trạng thái không hợp lệ": "条目状态无效。",
     "Không có mục này": "未找到条目。",
@@ -129,7 +136,12 @@ const messages = {
     "Tóm tắt kết quả": "汇总结果",
     "Quá nhiều lần chuyển hướng": "重定向次数过多。",
     "Nguồn phải dùng HTTPS trên máy chủ đã duyệt": "请使用已批准主机上的 HTTPS 订阅源。",
-    "Tối đa 35 nguồn": "来源不能超过 35 个。"
+    "Tối đa 35 nguồn": "来源不能超过 35 个。",
+    "Vượt giới hạn xử lý dữ liệu": "数据超出处理上限。",
+    "Tệp không hợp lệ": "需要常规工作区文件或目录。",
+    "Từ khóa": "关键词",
+    "Đang bật": "已启用",
+    "Đã tắt": "已停用"
   },
   "ja": {
     "24 giờ": "24時間",
@@ -158,6 +170,7 @@ const messages = {
     "URL không hợp lệ": "URLが無効です。",
     "Cấu hình nguồn không hợp lệ": "フィード設定が無効です。",
     "Mã mục không hợp lệ": "項目IDが無効です。",
+    "Dữ liệu không hợp lệ": "応答データが無効です。",
     "Kho tin không hợp lệ": "ニュースの保存データが無効です。",
     "Trạng thái không hợp lệ": "記事の状態が無効です。",
     "Không có mục này": "項目が見つかりません。",
@@ -195,7 +208,12 @@ const messages = {
     "Tóm tắt kết quả": "結果を要約",
     "Quá nhiều lần chuyển hướng": "転送の回数が多すぎます。",
     "Nguồn phải dùng HTTPS trên máy chủ đã duyệt": "承認済みホストのHTTPSフィードを使用してください。",
-    "Tối đa 35 nguồn": "配信元は35件までです。"
+    "Tối đa 35 nguồn": "配信元は35件までです。",
+    "Vượt giới hạn xử lý dữ liệu": "データの処理上限を超えました。",
+    "Tệp không hợp lệ": "ワークスペース内の通常のファイルまたはディレクトリが必要です。",
+    "Từ khóa": "キーワード",
+    "Đang bật": "有効",
+    "Đã tắt": "無効"
   },
   "ko": {
     "24 giờ": "24시간",
@@ -224,6 +242,7 @@ const messages = {
     "URL không hợp lệ": "잘못된 URL입니다.",
     "Cấu hình nguồn không hợp lệ": "피드 설정이 잘못되었습니다.",
     "Mã mục không hợp lệ": "항목 ID가 잘못되었습니다.",
+    "Dữ liệu không hợp lệ": "응답 데이터가 잘못되었습니다.",
     "Kho tin không hợp lệ": "뉴스 보관 데이터가 잘못되었습니다.",
     "Trạng thái không hợp lệ": "기사 상태가 잘못되었습니다.",
     "Không có mục này": "항목을 찾을 수 없습니다.",
@@ -261,7 +280,12 @@ const messages = {
     "Tóm tắt kết quả": "결과 요약",
     "Quá nhiều lần chuyển hướng": "리디렉션이 너무 많습니다.",
     "Nguồn phải dùng HTTPS trên máy chủ đã duyệt": "승인된 호스트의 HTTPS 피드를 사용하세요.",
-    "Tối đa 35 nguồn": "출처는 최대 35개까지 가능합니다."
+    "Tối đa 35 nguồn": "출처는 최대 35개까지 가능합니다.",
+    "Vượt giới hạn xử lý dữ liệu": "데이터 처리 한도를 초과했습니다.",
+    "Tệp không hợp lệ": "작업 공간의 일반 파일이나 디렉터리가 필요합니다.",
+    "Từ khóa": "키워드",
+    "Đang bật": "사용",
+    "Đã tắt": "사용 안 함"
   },
   "es": {
     "24 giờ": "24 horas",
@@ -290,6 +314,7 @@ const messages = {
     "URL không hợp lệ": "URL no válida.",
     "Cấu hình nguồn không hợp lệ": "Configuración de fuentes no válida.",
     "Mã mục không hợp lệ": "Identificador de elemento no válido.",
+    "Dữ liệu không hợp lệ": "Datos de respuesta no válidos.",
     "Kho tin không hợp lệ": "Archivo de noticias no válido.",
     "Trạng thái không hợp lệ": "Estado de noticia no válido.",
     "Không có mục này": "No se encontró el elemento.",
@@ -327,6 +352,11 @@ const messages = {
     "Tóm tắt kết quả": "Resumir resultados",
     "Quá nhiều lần chuyển hướng": "Demasiadas redirecciones.",
     "Nguồn phải dùng HTTPS trên máy chủ đã duyệt": "Usa una fuente HTTPS en un servidor aprobado.",
-    "Tối đa 35 nguồn": "Utiliza un máximo de 35 fuentes."
+    "Tối đa 35 nguồn": "Utiliza un máximo de 35 fuentes.",
+    "Vượt giới hạn xử lý dữ liệu": "Los datos superan el límite de procesamiento.",
+    "Tệp không hợp lệ": "Se esperaba un archivo normal o un directorio del espacio de trabajo.",
+    "Từ khóa": "Palabras clave",
+    "Đang bật": "Activada",
+    "Đã tắt": "Desactivada"
   }
 };

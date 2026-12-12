@@ -10,11 +10,14 @@ const messages = {
     "Tên không hợp lệ": "Enter a name of up to 200 characters.",
     "Cần ngày giờ kèm múi giờ hoặc ngày AoE": "Enter an ISO time with its offset, or a date followed by AoE.",
     "Xuất lịch .ics": "Export .ics",
+    "Dữ liệu không hợp lệ": "Invalid response data.",
     "Tên": "Name",
     "Chưa có hạn chót.": "No deadlines yet.",
     "Đã qua": "Overdue",
     "Lưu": "Save",
-    "Sắp tới": "Upcoming"
+    "Sắp tới": "Upcoming",
+    "Vượt giới hạn xử lý dữ liệu": "Data exceeds the processing limit.",
+    "Tệp không hợp lệ": "Expected a regular workspace file or directory."
   },
   "zh-CN": {
     "Thêm hạn chót": "添加截止日期",
@@ -27,11 +30,14 @@ const messages = {
     "Tên không hợp lệ": "请输入不超过 200 个字符的名称。",
     "Cần ngày giờ kèm múi giờ hoặc ngày AoE": "请输入带时差的 ISO 时间，或日期后接 AoE。",
     "Xuất lịch .ics": "导出 .ics",
+    "Dữ liệu không hợp lệ": "响应数据无效。",
     "Tên": "名称",
     "Chưa có hạn chót.": "暂无截止日期。",
     "Đã qua": "已过期",
     "Lưu": "保存",
-    "Sắp tới": "即将到期"
+    "Sắp tới": "即将到期",
+    "Vượt giới hạn xử lý dữ liệu": "数据超出处理上限。",
+    "Tệp không hợp lệ": "需要常规工作区文件或目录。"
   },
   "ja": {
     "Thêm hạn chót": "締切を追加",
@@ -44,11 +50,14 @@ const messages = {
     "Tên không hợp lệ": "名前は200文字以内で入力してください。",
     "Cần ngày giờ kèm múi giờ hoặc ngày AoE": "時差付きのISO日時、または日付の後にAoEを入力してください。",
     "Xuất lịch .ics": ".icsを書き出す",
+    "Dữ liệu không hợp lệ": "応答データが無効です。",
     "Tên": "名前",
     "Chưa có hạn chót.": "締切はまだありません。",
     "Đã qua": "期限超過",
     "Lưu": "保存",
-    "Sắp tới": "今後の締切"
+    "Sắp tới": "今後の締切",
+    "Vượt giới hạn xử lý dữ liệu": "データの処理上限を超えました。",
+    "Tệp không hợp lệ": "ワークスペース内の通常のファイルまたはディレクトリが必要です。"
   },
   "ko": {
     "Thêm hạn chót": "마감 추가",
@@ -61,11 +70,14 @@ const messages = {
     "Tên không hợp lệ": "이름은 200자 이내로 입력하세요.",
     "Cần ngày giờ kèm múi giờ hoặc ngày AoE": "시차가 있는 ISO 시각 또는 날짜 뒤에 AoE를 입력하세요.",
     "Xuất lịch .ics": ".ics 내보내기",
+    "Dữ liệu không hợp lệ": "응답 데이터가 잘못되었습니다.",
     "Tên": "이름",
     "Chưa có hạn chót.": "등록된 마감이 없습니다.",
     "Đã qua": "기한 지남",
     "Lưu": "저장",
-    "Sắp tới": "예정"
+    "Sắp tới": "예정",
+    "Vượt giới hạn xử lý dữ liệu": "데이터 처리 한도를 초과했습니다.",
+    "Tệp không hợp lệ": "작업 공간의 일반 파일이나 디렉터리가 필요합니다."
   },
   "es": {
     "Thêm hạn chót": "Añadir plazo",
@@ -78,10 +90,13 @@ const messages = {
     "Tên không hợp lệ": "Introduce un nombre de hasta 200 caracteres.",
     "Cần ngày giờ kèm múi giờ hoặc ngày AoE": "Introduce una hora ISO con desfase o una fecha seguida de AoE.",
     "Xuất lịch .ics": "Exportar .ics",
+    "Dữ liệu không hợp lệ": "Datos de respuesta no válidos.",
     "Tên": "Nombre",
     "Chưa có hạn chót.": "Aún no hay plazos.",
     "Đã qua": "Vencidos",
     "Lưu": "Guardar",
-    "Sắp tới": "Próximos"
+    "Sắp tới": "Próximos",
+    "Vượt giới hạn xử lý dữ liệu": "Los datos superan el límite de procesamiento.",
+    "Tệp không hợp lệ": "Se esperaba un archivo normal o un directorio del espacio de trabajo."
   }
 };

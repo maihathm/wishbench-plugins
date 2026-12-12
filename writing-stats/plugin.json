@@ -17,6 +17,22 @@
     "vi": {
       "name": "Tiến độ bản thảo",
       "description": "Đếm từ trong bản thảo và theo dõi tiến độ hằng ngày."
+    },
+    "zh-CN": {
+      "name": "草稿进度",
+      "description": "统计草稿字数并跟踪写作目标。"
+    },
+    "ja": {
+      "name": "原稿の進捗",
+      "description": "下書きの語数を数え、執筆目標の進捗を確認します。"
+    },
+    "ko": {
+      "name": "초안 진행 상황",
+      "description": "초안의 단어 수를 세고 집필 목표를 추적합니다."
+    },
+    "es": {
+      "name": "Progreso de borradores",
+      "description": "Cuenta palabras en borradores y sigue tu objetivo de escritura."
     }
   }
 }

@@ -9,9 +9,11 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { seed } from './fixtures.mjs';
 
-const hub = path.resolve(process.argv[2] || '../w6/research-hub');
+const hub = path.resolve(process.argv[2] || '../whub/research-hub');
 const repo = path.resolve(import.meta.dirname, '..');
 const { chromium } = await import(pathToFileURL(path.join(hub, 'node_modules/playwright/index.mjs')));
+const { reviewFacts } = await import(pathToFileURL(path.join(hub, 'core/plugin-review.mjs')));
+const { hashDir } = await import(pathToFileURL(path.join(hub, 'core/plugins.mjs')));
 const tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'wishbench-plugin-ui-'));
 const root = path.join(tmp, 'workspace');
 const shots = path.resolve(process.argv[3] || path.join(tmp, 'screens'));
@@ -19,7 +21,7 @@ const names = {};
 const commands = {
   'ai-pulse': ['top'], 'note-tasks': ['list'], deadlines: ['ics'], 'note-cards': ['due'],
   'experiment-board': ['results'], 'writing-stats': ['stats'], 'reading-habit': ['stats'],
-  'related-papers': ['related', 'one'], 'cite-check': ['scan'], 'focus-timer': ['status'], 'repo-watch': ['list']
+  'related-papers': ['related', 'one (review)'], 'cite-check': ['scan'], 'focus-timer': ['status'], 'repo-watch': ['list']
 };
 const env = {
   HOME: tmp, PATH: path.join(tmp, 'bin') + path.delimiter + path.dirname(process.execPath) + ':/usr/bin:/bin',
@@ -41,7 +43,7 @@ try {
   const now = new Date().toISOString();
   for (const [file, value] of Object.entries({
     'ai-pulse/items': ['Selective scan benchmarks', 'Reproducing the baseline'].map((title, i) => ({
-      id: 'fixture' + i, title, summary: 'Throughput and memory use under matched training conditions.',
+      id: 'fixture' + i, title, summary: 'Throughput and memory use under matched <b>training</b> conditions.',
       state: 'new', url: 'https://example.invalid/' + i, published: now, category: 'papers',
       sourceId: 'hf-papers', sourceName: 'Hugging Face Trending', score: 12, hit: ['benchmark']
     })),
@@ -54,8 +56,21 @@ try {
   }
   const meta = path.join(root, 'papers/two/meta.yaml');
   await fs.writeFile(meta, JSON.stringify({...JSON.parse(await fs.readFile(meta)), last_read: now.slice(0, 10)}));
+  await fs.rename(path.join(root, 'notes/plan.md'), path.join(root, 'notes/plan (review).md'));
+  await fs.rename(path.join(root, 'blog/_drafts/post.md'), path.join(root, 'blog/_drafts/post (review).md'));
+  for (const slug of ['one', 'two']) {
+    await fs.rename(path.join(root, 'papers', slug), path.join(root, 'papers', slug + ' (review)'));
+  }
   for (const id of Object.keys(commands)) {
-    names[id] = JSON.parse(await fs.readFile(path.join(repo, id, 'plugin.json'))).i18n;
+    const dir = path.join(repo, id);
+    const manifest = JSON.parse(await fs.readFile(path.join(dir, 'plugin.json')));
+    names[id] = manifest.i18n;
+    const files = [];
+    for (const rel of await fs.readdir(dir, { recursive: true })) {
+      if (/\.(?:m?js|html)$/i.test(rel)) files.push({ path: rel, text: await fs.readFile(path.join(dir, rel), 'utf8') });
+    }
+    const facts = reviewFacts(files, manifest);
+    for (const flag of ['evaluate', 'dynamicImport', 'noTests', 'inline']) assert.equal(facts[flag], false, id + ': ' + flag);
     await fs.cp(path.join(repo, id), path.join(root, 'plugins/_proposed', id), {recursive: true});
     assert.match(cli('check', id), /ĐẠT/);
   }
@@ -64,7 +79,9 @@ try {
   env.PORT = String(listener.address().port);
   await new Promise(resolve => listener.close(resolve));
   const base = 'http://127.0.0.1:' + env.PORT;
-  server = spawn(process.execPath, [path.join(hub, 'server.js')], {cwd: root, env, stdio: ['ignore', 'ignore', 'inherit']});
+  const offline = path.join(tmp, 'offline.mjs');
+  await fs.writeFile(offline, "globalThis.fetch = async () => { throw new Error('Fixture Hub is offline'); };");
+  server = spawn(process.execPath, ['--import', offline, path.join(hub, 'server.js')], {cwd: root, env, stdio: ['ignore', 'ignore', 'inherit']});
   for (let i = 0; ; i++) {
     try { if ((await fetch(base)).ok) break; } catch {}
     if (i >= 100 || server.exitCode != null) throw new Error('Fixture Hub failed to start');
@@ -90,11 +107,23 @@ try {
         await card.getByRole('button', {name: 'server.mjs', exact: true}).click();
         await card.locator('[data-approve]').click();
         await page.locator('[data-inst="' + id + '"]').waitFor();
+        const ledger = JSON.parse(await fs.readFile(env.PLUGIN_REGISTRY, 'utf8'));
+        assert.equal(ledger.approved[id].sha, await hashDir(path.join(repo, id)), id);
         assert.ok(cli('run', id, ...commands[id]).trim(), id);
       }
     }
     for (const id of Object.keys(commands)) {
       await page.goto(base + '/#/plugins/' + id);
+      const iframe = page.locator('iframe#pframe[src*="/' + id + '/"]');
+      await iframe.waitFor();
+      const sandbox = (await iframe.getAttribute('sandbox')).split(/\s+/);
+      assert.ok(sandbox.includes('allow-scripts') && !sandbox.includes('allow-same-origin'), id);
+      const uiResponse = await context.request.get(new URL(await iframe.getAttribute('src'), base).href);
+      assert.equal(uiResponse.status(), 200, id);
+      const csp = uiResponse.headers()['content-security-policy'];
+      assert.match(csp, /(?:^|; )script-src 'self';/);
+      assert.match(csp, /(?:^|; )connect-src 'none';/);
+      await uiResponse.dispose();
       const f = page.frameLocator('iframe#pframe[src*="/' + id + '/"]');
       await f.locator('#results > *').first().waitFor();
       assert.equal(await f.locator('h1').innerText(), names[id][lang].name, id);
@@ -104,7 +133,15 @@ try {
       assert.ok(await f.locator('html').evaluate(n => n.scrollWidth <= innerWidth + 1), id + ' frame overflows at ' + width);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), id + ' Hub overflow');
       await page.screenshot({path: path.join(shots, [id, width, lang, theme].join('-') + '.png')});
-      if (first) await use(id, f, page);
+      if (first) {
+        await use(id, f, page);
+        const api = '**/api/plugins/' + id + '/x/**';
+        await page.route(api, route => route.fulfill({ status: 503, json: { error: 'Fixture unavailable' } }));
+        await page.goto(base + '/#/plugins/' + id);
+        await page.reload();
+        await f.locator('#status.error').filter({ hasText: 'Fixture unavailable' }).waitFor();
+        await page.unroute(api);
+      }
     }
     console.log('PASS', width, height, lang, theme);
     await context.close();
@@ -125,9 +162,15 @@ async function use(id, f, page) {
   const button = name => f.getByRole('button', {name, exact: true}).first();
   switch (id) {
     case 'ai-pulse':
+      await f.getByText('Throughput and memory use under matched <b>training</b> conditions.', { exact: true }).first().waitFor();
+      assert.equal(await f.locator('article b').count(), 0);
       await f.getByText('Sources and keywords', {exact: true}).click();
       await f.getByLabel('Keywords, one per line').fill('unfinished edit');
+      await f.getByLabel('Search', {exact: true}).fill('literal*..');
+      await f.locator('article').first().waitFor({ state: 'hidden' });
+      assert.equal(await f.locator('#status.error').count(), 0);
       await f.getByLabel('Search', {exact: true}).fill('baseline');
+      await f.locator('article').filter({hasText: 'Reproducing the baseline'}).waitFor();
       await f.locator('article').filter({hasText: 'Selective scan benchmarks'}).waitFor({state: 'hidden'});
       assert.equal(await f.getByLabel('Keywords, one per line').inputValue(), 'unfinished edit');
       await button('Save to inbox').press('Enter');
@@ -157,9 +200,10 @@ async function use(id, f, page) {
       await f.getByLabel('Project').selectOption('lab'); await f.getByText('baseline wins').waitFor(); break;
     case 'writing-stats':
       await f.getByRole('spinbutton').fill('1500'); await button('Save').click();
-      await f.getByRole('heading', {name: /1,500/}).waitFor(); break;
+      await f.getByRole('heading', {name: /1,500/}).waitFor();
+      await button('Open file').click(); await page.waitForURL('**/#/files/**'); break;
     case 'reading-habit': case 'related-papers':
-      if (id === 'related-papers') await f.getByRole('combobox').selectOption('two');
+      if (id === 'related-papers') await f.getByRole('combobox').selectOption('two (review)');
       await button('Open paper').click(); await page.waitForURL('**/#/p/**'); break;
     case 'focus-timer':
       await f.getByLabel('Task (optional)').fill('Read the benchmark'); await button('Start timer').click();

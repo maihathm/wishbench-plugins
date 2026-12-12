@@ -13,7 +13,9 @@ const messages = {
     "Cập nhật": "Refresh",
     "Lần cập nhật thất bại. Đang hiển thị dữ liệu đã lưu.": "Refresh failed. Showing cached data.",
     "Theo dõi kho mã": "Repository watch",
-    "Theo dõi": "Watch"
+    "Theo dõi": "Watch",
+    "Vượt giới hạn xử lý dữ liệu": "Data exceeds the processing limit.",
+    "Tệp không hợp lệ": "Expected a regular workspace file or directory."
   },
   "zh-CN": {
     "Thêm một kho mã để theo dõi.": "添加代码仓库以开始关注。",
@@ -29,7 +31,9 @@ const messages = {
     "Cập nhật": "刷新",
     "Lần cập nhật thất bại. Đang hiển thị dữ liệu đã lưu.": "刷新失败。正在显示缓存数据。",
     "Theo dõi kho mã": "仓库追踪",
-    "Theo dõi": "关注"
+    "Theo dõi": "关注",
+    "Vượt giới hạn xử lý dữ liệu": "数据超出处理上限。",
+    "Tệp không hợp lệ": "需要常规工作区文件或目录。"
   },
   "ja": {
     "Thêm một kho mã để theo dõi.": "リポジトリを追加してウォッチを開始してください。",
@@ -45,7 +49,9 @@ const messages = {
     "Cập nhật": "更新",
     "Lần cập nhật thất bại. Đang hiển thị dữ liệu đã lưu.": "更新できませんでした。キャッシュを表示しています。",
     "Theo dõi kho mã": "リポジトリウォッチ",
-    "Theo dõi": "ウォッチ"
+    "Theo dõi": "ウォッチ",
+    "Vượt giới hạn xử lý dữ liệu": "データの処理上限を超えました。",
+    "Tệp không hợp lệ": "ワークスペース内の通常のファイルまたはディレクトリが必要です。"
   },
   "ko": {
     "Thêm một kho mã để theo dõi.": "저장소를 추가해 추적을 시작하세요.",
@@ -61,7 +67,9 @@ const messages = {
     "Cập nhật": "새로고침",
     "Lần cập nhật thất bại. Đang hiển thị dữ liệu đã lưu.": "업데이트에 실패해 캐시 데이터를 표시합니다.",
     "Theo dõi kho mã": "저장소 추적",
-    "Theo dõi": "추적"
+    "Theo dõi": "추적",
+    "Vượt giới hạn xử lý dữ liệu": "데이터 처리 한도를 초과했습니다.",
+    "Tệp không hợp lệ": "작업 공간의 일반 파일이나 디렉터리가 필요합니다."
   },
   "es": {
     "Thêm một kho mã để theo dõi.": "Añade un repositorio para seguirlo.",
@@ -77,6 +85,8 @@ const messages = {
     "Cập nhật": "Actualizar",
     "Lần cập nhật thất bại. Đang hiển thị dữ liệu đã lưu.": "Error al actualizar. Se muestran los datos guardados.",
     "Theo dõi kho mã": "Seguimiento de repositorios",
-    "Theo dõi": "Seguir"
+    "Theo dõi": "Seguir",
+    "Vượt giới hạn xử lý dữ liệu": "Los datos superan el límite de procesamiento.",
+    "Tệp không hợp lệ": "Se esperaba un archivo normal o un directorio del espacio de trabajo."
   }
 };

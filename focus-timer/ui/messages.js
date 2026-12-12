@@ -8,13 +8,16 @@ const messages = {
     "Tập trung": "Focus",
     "Đồng hồ tập trung": "Focus timer",
     "Đang chạy": "In progress",
+    "Dữ liệu không hợp lệ": "Invalid response data.",
     "Phút": "Minutes",
     "Chưa có phiên tập trung.": "No focus sessions yet.",
     "Bắt đầu": "Start timer",
     "Công việc (tùy chọn)": "Task (optional)",
     "Phiên này đã kết thúc": "This session has ended.",
     "Tuần này (UTC)": "This week (UTC)",
-    "phút": "min"
+    "phút": "min",
+    "Vượt giới hạn xử lý dữ liệu": "Data exceeds the processing limit.",
+    "Tệp không hợp lệ": "Expected a regular workspace file or directory."
   },
   "zh-CN": {
     "Đang có phiên tập trung": "已有专注计时在运行。",
@@ -25,13 +28,16 @@ const messages = {
     "Tập trung": "专注",
     "Đồng hồ tập trung": "专注计时器",
     "Đang chạy": "进行中",
+    "Dữ liệu không hợp lệ": "响应数据无效。",
     "Phút": "分钟",
     "Chưa có phiên tập trung.": "暂无专注记录。",
     "Bắt đầu": "启动计时器",
     "Công việc (tùy chọn)": "任务（可选）",
     "Phiên này đã kết thúc": "本次计时已结束。",
     "Tuần này (UTC)": "本周（UTC）",
-    "phút": "分钟"
+    "phút": "分钟",
+    "Vượt giới hạn xử lý dữ liệu": "数据超出处理上限。",
+    "Tệp không hợp lệ": "需要常规工作区文件或目录。"
   },
   "ja": {
     "Đang có phiên tập trung": "集中タイマーがすでに動作しています。",
@@ -42,13 +48,16 @@ const messages = {
     "Tập trung": "集中",
     "Đồng hồ tập trung": "集中タイマー",
     "Đang chạy": "進行中",
+    "Dữ liệu không hợp lệ": "応答データが無効です。",
     "Phút": "分",
     "Chưa có phiên tập trung.": "集中の記録はまだありません。",
     "Bắt đầu": "タイマーを開始",
     "Công việc (tùy chọn)": "作業名（任意）",
     "Phiên này đã kết thúc": "このセッションは終了しました。",
     "Tuần này (UTC)": "今週（UTC）",
-    "phút": "分"
+    "phút": "分",
+    "Vượt giới hạn xử lý dữ liệu": "データの処理上限を超えました。",
+    "Tệp không hợp lệ": "ワークスペース内の通常のファイルまたはディレクトリが必要です。"
   },
   "ko": {
     "Đang có phiên tập trung": "이미 집중 세션이 진행 중입니다.",
@@ -59,13 +68,16 @@ const messages = {
     "Tập trung": "집중",
     "Đồng hồ tập trung": "집중 타이머",
     "Đang chạy": "진행 중",
+    "Dữ liệu không hợp lệ": "응답 데이터가 잘못되었습니다.",
     "Phút": "분",
     "Chưa có phiên tập trung.": "집중 기록이 없습니다.",
     "Bắt đầu": "타이머 시작",
     "Công việc (tùy chọn)": "작업(선택 사항)",
     "Phiên này đã kết thúc": "세션이 종료되었습니다.",
     "Tuần này (UTC)": "이번 주(UTC)",
-    "phút": "분"
+    "phút": "분",
+    "Vượt giới hạn xử lý dữ liệu": "데이터 처리 한도를 초과했습니다.",
+    "Tệp không hợp lệ": "작업 공간의 일반 파일이나 디렉터리가 필요합니다."
   },
   "es": {
     "Đang có phiên tập trung": "Ya hay una sesión en curso.",
@@ -76,12 +88,15 @@ const messages = {
     "Tập trung": "Concentración",
     "Đồng hồ tập trung": "Temporizador de concentración",
     "Đang chạy": "En curso",
+    "Dữ liệu không hợp lệ": "Datos de respuesta no válidos.",
     "Phút": "Minutos",
     "Chưa có phiên tập trung.": "Aún no hay sesiones.",
     "Bắt đầu": "Iniciar temporizador",
     "Công việc (tùy chọn)": "Tarea (opcional)",
     "Phiên này đã kết thúc": "La sesión ha terminado.",
     "Tuần này (UTC)": "Esta semana (UTC)",
-    "phút": "min"
+    "phút": "min",
+    "Vượt giới hạn xử lý dữ liệu": "Los datos superan el límite de procesamiento.",
+    "Tệp không hợp lệ": "Se esperaba un archivo normal o un directorio del espacio de trabajo."
   }
 };

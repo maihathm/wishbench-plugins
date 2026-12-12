@@ -5,6 +5,7 @@ const messages = {
     "Điểm không hợp lệ": "Choose a review grade.",
     "Có lỗi khi xử lý": "Couldn’t complete this action",
     "Mã thẻ trùng": "Duplicate card IDs",
+    "Dữ liệu không hợp lệ": "Invalid response data.",
     "Không có thẻ đến hạn. Thêm thẻ vào ghi chú theo mẫu bên dưới.": "No cards due. To add a card, use this format in a note.",
     "Thẻ ôn tập": "Note cards",
     "Kết quả một phần do giới hạn quét.": "Partial results. Some files or matches could not be included.",
@@ -12,7 +13,9 @@ const messages = {
     "Đã nhớ": "Remembered",
     "Xem đáp án": "Reveal answer",
     "Ôn lại": "Review again",
-    "Thẻ chưa đến hạn hoặc trùng mã": "The card is not due or its ID is duplicated."
+    "Thẻ chưa đến hạn hoặc trùng mã": "The card is not due or its ID is duplicated.",
+    "Vượt giới hạn xử lý dữ liệu": "Data exceeds the processing limit.",
+    "Tệp không hợp lệ": "Expected a regular workspace file or directory."
   },
   "zh-CN": {
     "Dữ liệu đang được cập nhật": "正在更新，请稍后重试。",
@@ -20,6 +23,7 @@ const messages = {
     "Điểm không hợp lệ": "请选择复习成绩。",
     "Có lỗi khi xử lý": "无法完成操作",
     "Mã thẻ trùng": "重复的卡片编号",
+    "Dữ liệu không hợp lệ": "响应数据无效。",
     "Không có thẻ đến hạn. Thêm thẻ vào ghi chú theo mẫu bên dưới.": "没有到期的卡片。可按以下格式在笔记中添加卡片。",
     "Thẻ ôn tập": "笔记复习卡",
     "Kết quả một phần do giới hạn quét.": "结果不完整。部分文件或匹配项未包含在内。",
@@ -27,7 +31,9 @@ const messages = {
     "Đã nhớ": "记住了",
     "Xem đáp án": "显示答案",
     "Ôn lại": "重新复习",
-    "Thẻ chưa đến hạn hoặc trùng mã": "卡片未到期或编号重复。"
+    "Thẻ chưa đến hạn hoặc trùng mã": "卡片未到期或编号重复。",
+    "Vượt giới hạn xử lý dữ liệu": "数据超出处理上限。",
+    "Tệp không hợp lệ": "需要常规工作区文件或目录。"
   },
   "ja": {
     "Dữ liệu đang được cập nhật": "更新中です。しばらくしてからもう一度お試しください。",
@@ -35,6 +41,7 @@ const messages = {
     "Điểm không hợp lệ": "復習の評価を選んでください。",
     "Có lỗi khi xử lý": "操作を完了できませんでした",
     "Mã thẻ trùng": "重複するカードID",
+    "Dữ liệu không hợp lệ": "応答データが無効です。",
     "Không có thẻ đến hạn. Thêm thẻ vào ghi chú theo mẫu bên dưới.": "復習待ちのカードはありません。次の形式でノートに追加できます。",
     "Thẻ ôn tập": "ノートの暗記カード",
     "Kết quả một phần do giới hạn quét.": "一部の結果のみ表示しています。含まれていないファイルや該当項目があります。",
@@ -42,7 +49,9 @@ const messages = {
     "Đã nhớ": "覚えた",
     "Xem đáp án": "答えを表示",
     "Ôn lại": "もう一度",
-    "Thẻ chưa đến hạn hoặc trùng mã": "このカードは復習時期に達していないか、IDが重複しています。"
+    "Thẻ chưa đến hạn hoặc trùng mã": "このカードは復習時期に達していないか、IDが重複しています。",
+    "Vượt giới hạn xử lý dữ liệu": "データの処理上限を超えました。",
+    "Tệp không hợp lệ": "ワークスペース内の通常のファイルまたはディレクトリが必要です。"
   },
   "ko": {
     "Dữ liệu đang được cập nhật": "업데이트 중입니다. 잠시 후 다시 시도하세요.",
@@ -50,6 +59,7 @@ const messages = {
     "Điểm không hợp lệ": "복습 결과를 선택하세요.",
     "Có lỗi khi xử lý": "작업을 완료할 수 없습니다",
     "Mã thẻ trùng": "중복 카드 ID",
+    "Dữ liệu không hợp lệ": "응답 데이터가 잘못되었습니다.",
     "Không có thẻ đến hạn. Thêm thẻ vào ghi chú theo mẫu bên dưới.": "복습할 카드가 없습니다. 아래 형식으로 노트에 카드를 추가하세요.",
     "Thẻ ôn tập": "노트 복습 카드",
     "Kết quả một phần do giới hạn quét.": "일부 결과만 표시합니다. 빠진 파일이나 일치 항목이 있습니다.",
@@ -57,7 +67,9 @@ const messages = {
     "Đã nhớ": "기억함",
     "Xem đáp án": "답 보기",
     "Ôn lại": "다시 복습",
-    "Thẻ chưa đến hạn hoặc trùng mã": "복습 기한 전이거나 ID가 중복됩니다."
+    "Thẻ chưa đến hạn hoặc trùng mã": "복습 기한 전이거나 ID가 중복됩니다.",
+    "Vượt giới hạn xử lý dữ liệu": "데이터 처리 한도를 초과했습니다.",
+    "Tệp không hợp lệ": "작업 공간의 일반 파일이나 디렉터리가 필요합니다."
   },
   "es": {
     "Dữ liệu đang được cập nhật": "Hay una actualización en curso. Inténtalo de nuevo en breve.",
@@ -65,6 +77,7 @@ const messages = {
     "Điểm không hợp lệ": "Elige una calificación.",
     "Có lỗi khi xử lý": "No se pudo completar la acción",
     "Mã thẻ trùng": "Identificadores de tarjeta duplicados",
+    "Dữ liệu không hợp lệ": "Datos de respuesta no válidos.",
     "Không có thẻ đến hạn. Thêm thẻ vào ghi chú theo mẫu bên dưới.": "No hay tarjetas pendientes. Añade una a tus notas con este formato.",
     "Thẻ ôn tập": "Tarjetas de notas",
     "Kết quả một phần do giới hạn quét.": "Resultados parciales. Se han omitido archivos o coincidencias.",
@@ -72,6 +85,8 @@ const messages = {
     "Đã nhớ": "Recordada",
     "Xem đáp án": "Mostrar respuesta",
     "Ôn lại": "Repasar de nuevo",
-    "Thẻ chưa đến hạn hoặc trùng mã": "La tarjeta aún no está pendiente o su identificador está duplicado."
+    "Thẻ chưa đến hạn hoặc trùng mã": "La tarjeta aún no está pendiente o su identificador está duplicado.",
+    "Vượt giới hạn xử lý dữ liệu": "Los datos superan el límite de procesamiento.",
+    "Tệp không hợp lệ": "Se esperaba un archivo normal o un directorio del espacio de trabajo."
   }
 };

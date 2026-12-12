@@ -11,7 +11,9 @@ import { parseHfPapers, parsePwcPapers, parseTrendshift, parseGithubTrending, pa
 export * from './feeds.mjs';
 import crypto from 'node:crypto';
 import manifest from './plugin.json' with { type: 'json' };
-import { locked, readState } from './state.mjs';
+import { locked, readState, writeState } from './state.mjs';
+import { cliLang, cliText } from './cli.mjs';
+import { cleanItem } from './items.mjs';
 import { saveInbox } from './inbox.mjs';
 
 export const BUILTIN_SOURCES = [
@@ -45,7 +47,8 @@ const WINDOW_DAYS = { day: 1, week: 7, month: 30 };
 // ---- Kiểm tra URL công khai an toàn (chặn localhost / IP nội bộ) ----
 export function isSafePublicUrl(raw) {
   let u;
-  try { u = new URL(String(raw || '').trim()); } catch { return { ok: false, reason: 'URL không hợp lệ' }; }
+  if (typeof raw !== 'string' || raw.length > 2048) return { ok: false, reason: 'URL không hợp lệ' };
+  try { u = new URL(raw.trim()); } catch { return { ok: false, reason: 'URL không hợp lệ' }; }
   if (u.protocol !== 'https:' || u.port || u.username || u.password || !manifest.hosts.includes(u.hostname)) {
     return { ok: false, reason: 'Nguồn phải dùng HTTPS trên máy chủ đã duyệt' };
   }
@@ -96,8 +99,9 @@ export function makeItemId(item, fold) {
 }
 
 // ---- Tải mạng có giới hạn dung lượng & kiểm tra redirect an toàn ----
-export async function fetchText(rawUrl, { timeoutMs = 7500, accept = '*/*', transport = fetch } = {}) {
-  const signal = AbortSignal.timeout(timeoutMs);
+export async function fetchText(rawUrl, { timeoutMs = 7500, accept = '*/*', transport = fetch, deadline } = {}) {
+  const timeout = AbortSignal.timeout(timeoutMs);
+  const signal = deadline ? AbortSignal.any([deadline, timeout]) : timeout;
   let url = rawUrl;
   for (let hop = 0; hop < 4; hop++) {
     const check = isSafePublicUrl(url);
@@ -111,53 +115,62 @@ export async function fetchText(rawUrl, { timeoutMs = 7500, accept = '*/*', tran
       continue;
     }
     if (!res.ok) { await res.body?.cancel(); throw new Error('HTTP ' + res.status); }
-    const chunks = [];
+    const buffer = Buffer.allocUnsafe(MAX_FETCH_BYTES);
     let bytes = 0;
     for await (const chunk of res.body || []) {
+      if (bytes + chunk.byteLength > MAX_FETCH_BYTES) throw new Error('Nguồn vượt giới hạn dung lượng');
+      buffer.set(chunk, bytes);
       bytes += chunk.byteLength;
-      if (bytes > MAX_FETCH_BYTES) throw new Error('Nguồn vượt giới hạn dung lượng');
-      chunks.push(chunk);
     }
-    return { text: Buffer.concat(chunks).toString('utf8'), contentType: res.headers.get('content-type') || '', finalUrl: check.url };
+    return { text: buffer.toString('utf8', 0, bytes), contentType: res.headers.get('content-type') || '', finalUrl: check.url };
   }
   throw new Error('Quá nhiều lần chuyển hướng');
 }
 
 // ---- Quét từng loại nguồn ----
-async function fetchOneSource(src, windowName) {
+async function fetchOneSource(src, windowName, deadline) {
+  const read = (url, options) => fetchText(url, { ...options, deadline });
   if (src.kind === 'hf-papers') {
-    const { text } = await fetchText('https://huggingface.co/api/daily_papers?sort=trending&limit=30', { accept: 'application/json' });
-    return parseHfPapers(JSON.parse(text));
+    const { text } = await read('https://huggingface.co/api/daily_papers?sort=trending&limit=30', { accept: 'application/json' });
+    const data = JSON.parse(text);
+    if (!Array.isArray(data) && !Array.isArray(data?.papers)) throw new Error('Dữ liệu không hợp lệ');
+    return parseHfPapers(data);
   }
   if (src.kind === 'pwc') {
     try {
-      const { text, contentType } = await fetchText('https://paperswithcode.co/api/v1/papers/?items_per_page=25', { accept: 'application/json' });
+      const { text, contentType } = await read('https://paperswithcode.co/api/v1/papers/?items_per_page=25', { accept: 'application/json' });
       const list = parsePwcPapers(text, contentType.includes('json') || text.trim().startsWith('{'));
       if (list.length) return list;
     } catch { /* fallback sang HTML trang chủ paperswithcode.co */ }
-    const { text } = await fetchText('https://paperswithcode.co/', { accept: 'text/html' });
-    return parsePwcPapers(text, false);
+    const { text } = await read('https://paperswithcode.co/', { accept: 'text/html' });
+    const rows = parsePwcPapers(text, false);
+    if (!rows.length) throw new Error('Dữ liệu không hợp lệ');
+    return rows;
   }
   if (src.kind === 'trendshift') {
-    const { text } = await fetchText('https://trendshift.io/', { accept: 'text/html,application/json' });
+    const { text } = await read('https://trendshift.io/', { accept: 'text/html,application/json' });
     const list = parseTrendshift(text);
     if (!list.length) throw new Error('Không tách được danh sách repo từ Trendshift (trang có thể render hoàn toàn phía client)');
     return list;
   }
   if (src.kind === 'github-trending') {
     const since = windowName === 'day' ? 'daily' : windowName === 'month' ? 'monthly' : 'weekly';
-    const { text } = await fetchText(`https://github.com/trending?since=${since}`, { accept: 'text/html' });
-    return parseGithubTrending(text, since);
+    const { text } = await read(`https://github.com/trending?since=${since}`, { accept: 'text/html' });
+    const rows = parseGithubTrending(text, since);
+    if (!rows.length) throw new Error('Dữ liệu không hợp lệ');
+    return rows;
   }
   if (src.kind === 'hn-ai') {
     const days = WINDOW_DAYS[windowName] || 7;
     const sinceSec = Math.floor((Date.now() - days * 86_400_000) / 1000);
     const minPts = days <= 1 ? 60 : days <= 7 ? 120 : 220;
     const url = `https://hn.algolia.com/api/v1/search?tags=story&numericFilters=created_at_i>${sinceSec},points>${minPts}&hitsPerPage=60`;
-    const { text } = await fetchText(url, { accept: 'application/json' });
-    return parseHnAlgolia(JSON.parse(text), { filterAi: true });
+    const { text } = await read(url, { accept: 'application/json' });
+    const data = JSON.parse(text);
+    if (!Array.isArray(data?.hits)) throw new Error('Dữ liệu không hợp lệ');
+    return parseHnAlgolia(data, { filterAi: true });
   }
-  const { text } = await fetchText(src.url);
+  const { text } = await read(src.url);
   return parseFeed(text, src);
 }
 
@@ -165,7 +178,7 @@ async function fetchOneSource(src, windowName) {
 async function getConfig(ctx) {
   const saved = await readState(ctx, '@data/config.json', {});
   if (!saved || typeof saved !== 'object' || Array.isArray(saved)
-    || (saved.sources !== undefined && !Array.isArray(saved.sources))
+    || (saved.sources !== undefined && (!Array.isArray(saved.sources) || saved.sources.length > 35 || saved.sources.some(s => !s || typeof s.id !== 'string')))
     || (saved.keywords !== undefined && !Array.isArray(saved.keywords))) throw new Error('Cấu hình nguồn không hợp lệ');
   const overrides = new Map((Array.isArray(saved.sources) ? saved.sources : []).map((s) => [s.id, s]));
   const mergedBuiltins = BUILTIN_SOURCES.map((b) => {
@@ -174,8 +187,11 @@ async function getConfig(ctx) {
   });
   const builtinIds = new Set(BUILTIN_SOURCES.map((b) => b.id));
   const custom = (Array.isArray(saved.sources) ? saved.sources : []).filter((s) => !builtinIds.has(s.id));
+  if (custom.length + mergedBuiltins.length > 35 || custom.some(s => typeof s.id !== 'string' || s.kind !== 'feed' || typeof s.url !== 'string')) {
+    throw new Error('Cấu hình nguồn không hợp lệ');
+  }
   return {
-    keywords: Array.isArray(saved.keywords) ? saved.keywords : DEFAULT_KEYWORDS,
+    keywords: Array.isArray(saved.keywords) ? saved.keywords.slice(0, 40).map(s => String(s).trim().slice(0, 64)) : DEFAULT_KEYWORDS,
     sources: [...mergedBuiltins, ...custom],
     defaultWindow: ['day', 'week', 'month'].includes(saved.defaultWindow) ? saved.defaultWindow : 'week',
   };
@@ -183,8 +199,8 @@ async function getConfig(ctx) {
 
 async function getItems(ctx) {
   const list = await readState(ctx, '@data/items.json', []);
-  if (!Array.isArray(list)) throw new Error('Kho tin không hợp lệ');
-  return list;
+  if (!Array.isArray(list) || list.length > 40000 || list.some(r => typeof r?.id !== 'string')) throw new Error('Kho tin không hợp lệ');
+  return list.map(cleanItem);
 }
 
 function filterItems(all, { state = 'new', cat = 'all', source = '', windowName = 'week', sort = 'score', q = '' }, fold) {
@@ -208,7 +224,18 @@ async function fetchSources(ctx, { windowName = 'week', sourceId = '' } = {}) {
   const targets = cfg.sources.filter((s) => (sourceId ? s.id === sourceId : s.enabled !== false));
   if (!targets.length) throw Object.assign(new Error('Không có nguồn nào đang bật.'), { status: 400 });
 
-  const results = await Promise.allSettled(targets.map((s) => fetchOneSource(s, w)));
+  const deadline = AbortSignal.timeout(12000);
+  const results = [], pending = targets.entries();
+  async function worker() {
+    for (const [index, source] of pending) {
+      try {
+        deadline.throwIfAborted();
+        const rows = await fetchOneSource(source, w, deadline);
+        results[index] = { status: 'fulfilled', value: rows.map(cleanItem) };
+      } catch (reason) { results[index] = { status: 'rejected', reason }; }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(4, targets.length) }, worker));
   return locked(ctx, () => mergeScan(ctx, targets, results, w));
 }
 
@@ -279,25 +306,25 @@ async function mergeScan(ctx, targets, results, w) {
     .sort((a, b) => b.published.localeCompare(a.published) || (b.score - a.score));
   const merged = sorted.filter((item, index) => index < MAX_ITEMS || item.state !== 'new');
 
-  await ctx.writeJson('@data/items.json', merged);
-  await ctx.writeJson('@data/config.json', cfg);
+  await writeState(ctx, '@data/items.json', merged);
+  await writeState(ctx, '@data/config.json', cfg);
   const summary = { at: now, window: w, added, checked: perSource.length, okCount: perSource.length - errors.length, errors, perSource };
-  await ctx.writeJson('@data/last.json', summary);
+  await writeState(ctx, '@data/last.json', summary);
   if (added) ctx.log(`AI Pulse: quét ${targets.length} nguồn (${w}), thêm ${added} mục mới`);
   return summary;
 }
 
-async function setState(ctx, id, state) {
+async function setState(ctx, id, state, lang) {
   const list = await getItems(ctx);
   const it = list.find((x) => x.id === id);
   if (!it) throw Object.assign(new Error('Không có mục này'), { status: 404 });
   it.state = state;
   if (state === 'saved') {
-    const file = await saveInbox(ctx, it.id, formatInboxMarkdown(it, ctx.today()));
+    const file = await saveInbox(ctx, it.id, formatInboxMarkdown(it, ctx.today(), lang));
     it.inbox = file;
     ctx.log(`AI Pulse: lưu ${it.id} vào ${file}`);
   }
-  await ctx.writeJson('@data/items.json', list);
+  await writeState(ctx, '@data/items.json', list);
   return it;
 }
 
@@ -316,17 +343,17 @@ async function updateConfig(req, ctx) {
   const b = req.body || {};
   const cfg = await getConfig(ctx);
   if (Array.isArray(b.keywords)) {
-    cfg.keywords = b.keywords.map(String).map((s) => s.trim()).filter(Boolean).slice(0, 40);
+    cfg.keywords = b.keywords.map(s => String(s).trim().slice(0, 64)).filter(Boolean).slice(0, 40);
   }
   if (['day', 'week', 'month'].includes(b.defaultWindow)) cfg.defaultWindow = b.defaultWindow;
   const list = await getItems(ctx);
-  await ctx.writeJson('@data/config.json', cfg);
+  await writeState(ctx, '@data/config.json', cfg);
   for (const it of list) {
     const sc = scoreItem(it, cfg.keywords, ctx.fold);
     it.score = sc.score;
     it.hit = sc.hit;
   }
-  await ctx.writeJson('@data/items.json', list);
+  await writeState(ctx, '@data/items.json', list);
   return cfg;
 }
 
@@ -392,7 +419,7 @@ const plugin = {
       const s = cfg.sources.find((x) => x.id === id);
       if (!s) throw Object.assign(new Error('Không có nguồn này'), { status: 404 });
       s.enabled = req.body?.enabled !== undefined ? Boolean(req.body.enabled) : !s.enabled;
-      await ctx.writeJson('@data/config.json', cfg);
+      await writeState(ctx, '@data/config.json', cfg);
       return cfg;
     },
 
@@ -409,7 +436,7 @@ const plugin = {
       const id = `rss-${crypto.createHash('sha256').update(safe.url).digest('hex').slice(0, 8)}`;
       cfg.sources = cfg.sources.filter((x) => x.id !== id);
       cfg.sources.push({ id, name, category, kind: 'feed', url: safe.url, enabled: true, custom: true, lastAt: null, lastError: '', lastCount: null });
-      await ctx.writeJson('@data/config.json', cfg);
+      await writeState(ctx, '@data/config.json', cfg);
       return cfg;
     },
 
@@ -418,7 +445,7 @@ const plugin = {
       if (builtinIds.has(req.params.id)) throw Object.assign(new Error('Nguồn mặc định chỉ tắt, không xóa'), { status: 400 });
       const cfg = await getConfig(ctx);
       cfg.sources = cfg.sources.filter((x) => x.id !== req.params.id);
-      await ctx.writeJson('@data/config.json', cfg);
+      await writeState(ctx, '@data/config.json', cfg);
       return cfg;
     },
 
@@ -427,23 +454,24 @@ const plugin = {
     'POST /items/:id/state': async (req, ctx) => {
       const st = req.body?.state;
       if (!['saved', 'dismissed', 'new'].includes(st)) throw new Error('Trạng thái không hợp lệ');
-      return setState(ctx, req.params.id, st);
+      return setState(ctx, req.params.id, st, req.body.lang);
     },
   },
 
   commands: {
     fetch: {
-      description: 'Quét các nguồn AI đang bật: fetch [day|week|month] [source-id]',
+      description: cliText('Cập nhật') + ' · fetch [day|week|month] [source-id]',
       run: async (args, ctx) => {
         const windowName = ['day', 'week', 'month'].includes(args[0]) ? args[0] : 'week';
         const sourceId = ['day', 'week', 'month'].includes(args[0]) ? (args[1] || '') : (args[0] || '');
         const r = await fetchSources(ctx, { windowName, sourceId });
-        const errTxt = r.errors.length ? `\nNguồn lỗi (${r.errors.length}): ${r.errors.join('; ')}` : '';
-        return `Đã quét ${r.okCount}/${r.checked} nguồn (${r.window}), thêm ${r.added} mục mới.${errTxt}`;
+        const summary = cliText('Nguồn cập nhật thành công') + ' · ' + r.okCount + '/' + r.checked + ' (' + r.window + ')';
+        const errors = r.perSource.filter(s => !s.ok).map(s => s.name + ' · ' + cliText(s.error));
+        return [summary, cliText('Mới') + ' · ' + r.added, ...errors].join('\n');
       },
     },
     top: {
-      description: 'Xem mục nổi bật nhất: top [số lượng] [--cat papers|repos|news] [--window day|week|month|all]',
+      description: cliText('Điểm cao nhất') + ' · top [n] [--cat papers|repos|news] [--window day|week|month|all]',
       run: async (args, ctx) => {
         const { limit, cat, windowName } = parseTopArgs(args);
         const list = (await getItems(ctx))
@@ -451,12 +479,12 @@ const plugin = {
           .filter((x) => cat === 'all' || x.category === cat)
           .sort((a, b) => (b.score - a.score) || (b.metricValue - a.metricValue) || b.published.localeCompare(a.published))
           .slice(0, limit);
-        if (!list.length) return 'Chưa có mục mới trong khung thời gian này. Hãy chạy lệnh `fetch`.';
+        if (!list.length) return cliText('Không có mục phù hợp.') + ' · fetch';
         return list.map((x) => `${x.id} [${x.score}|${x.category}] (${x.sourceName}) ${x.title}${x.metricLabel ? ` · ${x.metricLabel}` : ''}${x.arxivId ? ` · arXiv:${x.arxivId}` : ''}`).join('\n');
       },
     },
     digest: {
-      description: 'Điểm tin nhanh chia 3 nhóm (Paper · Repo · Tin đột phá): digest [day|week|month]',
+      description: cliText('Điểm tin AI') + ' · digest [day|week|month]',
       run: async (args, ctx) => {
         const w = ['day', 'week', 'month'].includes(args[0]) ? args[0] : 'week';
         const items = (await getItems(ctx)).filter((x) => x.state !== 'dismissed' && inWindow(x.published, w));
@@ -465,75 +493,75 @@ const plugin = {
           .sort((a, b) => (b.score - a.score) || (b.metricValue - a.metricValue))
           .slice(0, n)
           .map((x) => `- [${x.id}] ${x.title} (${x.sourceName}${x.metricLabel ? `, ${x.metricLabel}` : ''}) — ${x.url}`)
-          .join('\n') || '- (chưa có)';
-        const label = w === 'day' ? '24 giờ qua' : w === 'month' ? '30 ngày qua' : '7 ngày qua';
-        return `## Điểm tin AI (${label})\n\n### Paper nổi bật\n${pick('papers', 6)}\n\n### Mã nguồn mở đang lên\n${pick('repos', 6)}\n\n### Tin nóng & Đột phá AI\n${pick('news', 8)}`;
+          .join('\n') || '—';
+        const period = w === 'day' ? cliText('24 giờ') : w === 'month' ? cliText('30 ngày') : cliText('7 ngày');
+        return `## ${cliText('Điểm tin AI')} (${period})\n\n### ${cliText('Bài nghiên cứu')}\n${pick('papers', 6)}\n\n### ${cliText('Kho mã')}\n${pick('repos', 6)}\n\n### ${cliText('Tin tức')}\n${pick('news', 8)}`;
       },
     },
     prompt: {
-      description: 'Tạo prompt tóm tắt cho agent: prompt [day|week|month] [--save]',
+      description: cliText('Tóm tắt kết quả') + ' · prompt [day|week|month] [--save]',
       run: async (args, ctx) => {
         const w = ['day', 'week', 'month', 'all'].includes(args[0]) ? args[0] : 'week';
         const saveNote = args.includes('--save');
         const all = await getItems(ctx);
         const { list } = filterItems(all, { state: 'new', cat: 'all', windowName: w, sort: 'score' }, ctx.fold);
-        if (!list.length) return 'Chưa có mục mới để tạo prompt tóm tắt.';
-        return buildSummaryPrompt({ items: list, windowName: w, cat: 'all', saveNote, today: ctx.today() }).text;
+        if (!list.length) return cliText('Không có mục phù hợp.');
+        return buildSummaryPrompt({ items: list, windowName: w, cat: 'all', saveNote, lang: cliLang(), today: ctx.today() }).text;
       },
     },
     search: {
-      description: 'Tìm trong kho tin AI: search <từ khóa>',
+      description: cliText('Tìm kiếm') + ' · search <query>',
       run: async (args, ctx) => {
         const q = ctx.fold(args.join(' ')).trim();
-        if (!q) return 'Cách dùng: search <từ khóa>';
+        if (!q) return 'search <query>';
         const hits = (await getItems(ctx))
           .filter((x) => ctx.fold(`${x.title} ${x.summary} ${x.sourceName} ${x.author} ${x.arxivId || ''}`).includes(q))
           .slice(0, 20);
-        if (!hits.length) return 'Không tìm thấy mục phù hợp.';
+        if (!hits.length) return cliText('Không có mục phù hợp.');
         return hits.map((x) => `${x.id} [${x.category}|${x.score}] (${x.sourceName}) ${x.title}`).join('\n');
       },
     },
     save: {
-      description: 'Lưu mục vào inbox/: save <id>',
+      description: cliText('Lưu vào hộp thư') + ' · save <id>',
       run: async (args, ctx) => {
-        if (!args[0]) return 'Cách dùng: save <id>';
-        const it = await setState(ctx, args[0], 'saved');
-        return `Đã lưu ${it.inbox}`;
+        if (!args[0]) return 'save <id>';
+        const it = await setState(ctx, args[0], 'saved', cliLang());
+        return cliText('Đã lưu') + ' · ' + it.inbox;
       },
     },
     sources: {
-      description: 'Xem nguồn, bật/tắt hoặc thêm RSS: sources | sources toggle <id> | sources add "<tên>" <papers|repos|news> <url>',
+      description: cliText('Nguồn') + ' · sources | sources toggle <id> | sources add "<name>" <papers|repos|news> <url>',
       run: async (args, ctx) => {
         const cfg = await getConfig(ctx);
         if (args[0] === 'toggle' && args[1]) {
           const s = cfg.sources.find((x) => x.id === args[1]);
-          if (!s) return `Không có nguồn ${args[1]}`;
+          if (!s) throw new Error('Không có nguồn này');
           s.enabled = !s.enabled;
-          await ctx.writeJson('@data/config.json', cfg);
-          return `Nguồn ${s.id} (${s.name}): ${s.enabled ? 'ĐANG BẬT' : 'ĐÃ TẮT'}.`;
+          await writeState(ctx, '@data/config.json', cfg);
+          return s.name + ' [' + s.id + '] · ' + (s.enabled ? cliText('Đang bật') : cliText('Đã tắt'));
         }
         if (args[0] === 'add') {
-          const name = String(args[1] || '').trim();
+          const name = String(args[1] || '').trim().slice(0, 100);
           const category = ['papers', 'repos', 'news'].includes(args[2]) ? args[2] : 'news';
           const url = String(args[3] || '').trim();
-          if (!name || !url) return 'Cách dùng: sources add "<tên>" <papers|repos|news> <rss-url>';
+          if (!name || !url) return 'sources add "<name>" <papers|repos|news> <rss-url>';
           const safe = isSafePublicUrl(url);
           if (!safe.ok) throw new Error(safe.reason);
           const id = `rss-${crypto.createHash('sha256').update(safe.url).digest('hex').slice(0, 8)}`;
           if (cfg.sources.length >= 35 && !cfg.sources.some(x => x.id === id)) throw new Error('Tối đa 35 nguồn');
           cfg.sources = cfg.sources.filter((x) => x.id !== id);
           cfg.sources.push({ id, name, category, kind: 'feed', url: safe.url, enabled: true, custom: true, lastAt: null, lastError: '', lastCount: null });
-          await ctx.writeJson('@data/config.json', cfg);
-          return `Đã thêm nguồn [${id}] ${name} (${category}).`;
+          await writeState(ctx, '@data/config.json', cfg);
+          return cliText('Thêm nguồn') + ' · [' + id + '] ' + name + ' (' + category + ')';
         }
-        return cfg.sources.map((s) => `${s.enabled ? '[BẬT]' : '[TẮT]'} ${s.id} (${s.category}) · ${s.name}${s.lastError ? ` · lỗi: ${s.lastError}` : ''}`).join('\n');
+        return cfg.sources.map((s) => `[${s.enabled ? cliText('Đang bật') : cliText('Đã tắt')}] ${s.id} (${s.category}) · ${s.name}${s.lastError ? ` · ${cliText(s.lastError)}` : ''}`).join('\n');
       },
     },
     keywords: {
-      description: 'Xem hoặc đặt từ khóa ưu tiên: keywords ["Claude" "FSD" …]',
+      description: cliText('Từ khóa') + ' · keywords ["Claude" "FSD" …]',
       run: async (args, ctx) => {
         const cfg = args.length ? await updateConfig({ body: { keywords: args } }, ctx) : await getConfig(ctx);
-        return `Từ khóa: ${cfg.keywords.join('; ')}`;
+        return cliText('Từ khóa') + ' · ' + cfg.keywords.join('; ');
       },
     },
   },

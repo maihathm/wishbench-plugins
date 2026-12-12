@@ -149,5 +149,10 @@
 "Thư viện còn trống.": "Tu biblioteca está vacía.",
 "phút": "min",
 "từ": "palabras",
-"Chuỗi ngày đọc": "Racha de lectura (días)"
+"Chuỗi ngày đọc": "Racha de lectura (días)",
+"Vượt giới hạn xử lý dữ liệu": "Los datos superan el límite de procesamiento.",
+"Tệp không hợp lệ": "Se esperaba un archivo normal o un directorio del espacio de trabajo.",
+"Từ khóa": "Palabras clave",
+"Đang bật": "Activada",
+"Đã tắt": "Desactivada"
 }

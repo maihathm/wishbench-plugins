@@ -4,7 +4,10 @@ function locale() {
   if (lang.startsWith('vi')) return 'vi';
   return Object.hasOwn(messages, lang) ? lang : 'en';
 }
-const __ = key => messages[locale()]?.[key] ?? key;
+function __(key) {
+  const dict = messages[locale()];
+  return dict && Object.hasOwn(dict, key) ? dict[key] : key;
+}
 function el(tag, text) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
@@ -45,6 +48,10 @@ function card(title, detail, ...buttons) {
 function result(rows, empty) {
   $('#results').replaceChildren();
   if (!rows.length) $('#results').append(el('p', empty));
+}
+// The Hub bridge accepts a restricted set of characters in navigation hashes.
+function hubComponent(value) {
+  return encodeURIComponent(value).replace(/[!'()*~.]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
 }
 function start(title, init) {
   document.documentElement.lang = locale();

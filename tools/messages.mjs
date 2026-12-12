@@ -14,15 +14,17 @@ export async function catalogs() {
   return dictionaries;
 }
 
-export async function bundle(dir, dictionaries) {
-  const files = ['ui/app.js', 'ui/view.js', ...(await fs.readdir(dir)).filter(f => f.endsWith('.mjs'))];
+export async function bundle(dir, dictionaries, { cli = false } = {}) {
+  const files = (await fs.readdir(dir)).filter(f => f.endsWith('.mjs'));
+  if (!cli) files.push('ui/app.js', 'ui/view.js');
   const source = (await Promise.all(files.map(f => fs.readFile(path.join(dir, f), 'utf8')))).join('\n');
   const keys = Object.keys(dictionaries.en).filter(key => source.includes("'" + key + "'") || source.includes(JSON.stringify(key)));
   const output = {};
   for (const lang of languages) {
     output[lang] = Object.fromEntries(keys.map(key => [key, dictionaries[lang][key]]));
   }
-  return 'const messages = ' + JSON.stringify(output, null, 2) + ';\n';
+  const json = JSON.stringify(output, null, 2);
+  return cli ? json + '\n' : 'const messages = ' + json + ';\n';
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
@@ -31,6 +33,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     const dir = path.join(root, e.name);
     if (e.isDirectory() && await fs.stat(path.join(dir, 'plugin.json')).catch(() => null)) {
       await fs.writeFile(path.join(dir, 'ui/messages.js'), await bundle(dir, dictionaries));
+      if (e.name === 'ai-pulse') await fs.writeFile(path.join(dir, 'cli-messages.json'), await bundle(dir, dictionaries, { cli: true }));
     }
   }
 }

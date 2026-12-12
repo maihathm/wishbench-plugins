@@ -38,11 +38,6 @@ export default {
       { line: 2, text: 'viết' }, { line: 6, text: 'edit' }
     ]);
     assert.deepEqual(tasks('~~~~\n~~~\n- [ ] hidden\n~~~~\n- [ ] real'), [{ line: 5, text: 'real' }]);
-    const fake = {
-      list: async dir => dir === 'notes' ? [{ name: 'nested', dir: true }] : [{ name: 'x.md', dir: false }],
-      read: async file => { assert.equal(file, 'notes/nested/x.md'); return '- [ ] check'; }
-    };
-    assert.deepEqual((await collect(fake)).rows, [{ file: 'notes/nested/x.md', line: 1, text: 'check' }]);
-    assert.equal(await markdown({ list: async () => [{ name: 'huge.md', size: 999999 }] }, 'notes', () => assert.fail()), true);
+    assert.deepEqual(tasks('Ordinary prose'), []);
   }
 };

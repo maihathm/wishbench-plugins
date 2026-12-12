@@ -4,7 +4,10 @@ function locale() {
   if (lang.startsWith('vi')) return 'vi';
   return Object.hasOwn(messages, lang) ? lang : 'en';
 }
-const __ = key => messages[locale()]?.[key] ?? key;
+function __(key) {
+  const dict = messages[locale()];
+  return dict && Object.hasOwn(dict, key) ? dict[key] : key;
+}
 function el(tag, text) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;

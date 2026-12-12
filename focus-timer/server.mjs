@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { locked, readState } from './state.mjs';
+import { locked, readState, writeState } from './state.mjs';
 const file = '@data/sessions.json';
 function report(log, now) {
   const monday = new Date(now);
@@ -14,20 +14,27 @@ function report(log, now) {
   const total = sessions.reduce((n, r) => n + Math.max(0, Math.min(r.end, now) - Math.max(+monday, r.start)), 0);
   return { active: sessions.findLast(r => r.active) || null, minutes: Math.floor(total / 60000), sessions: sessions.slice(-20).reverse() };
 }
-const load = async ctx => report(await readState(ctx, file, []), Date.now());
+async function sessions(ctx) {
+  const rows = await readState(ctx, file, []);
+  if (!Array.isArray(rows) || rows.some(r => !r || typeof r.id !== 'string' || !Number.isSafeInteger(r.start)
+    || !Number.isInteger(r.minutes) || r.minutes < 1 || r.minutes > 180 || typeof r.title !== 'string'
+    || (r.stopped != null && (!Number.isSafeInteger(r.stopped) || r.stopped < r.start)))) throw new Error('Dữ liệu không hợp lệ');
+  return rows;
+}
+const load = async ctx => report(await sessions(ctx), Date.now());
 async function change(ctx, op, value, title) {
   return locked(ctx, async () => {
-    const rows = await readState(ctx, file, []), now = Date.now(), { active } = report(rows, now);
+    const rows = await sessions(ctx), now = Date.now(), { active } = report(rows, now);
     if (op === 'start') {
       if (active) throw new Error('Đang có phiên tập trung');
       const minutes = Number(value);
-      if (!Number.isInteger(minutes) || minutes < 1 || minutes > 180) throw new Error('Chọn từ 1 đến 180 phút');
+      if (!['number', 'string'].includes(typeof value) || !Number.isInteger(minutes) || minutes < 1 || minutes > 180) throw new Error('Chọn từ 1 đến 180 phút');
       rows.push({ id: randomUUID(), start: now, minutes, title: String(title || '').trim().slice(0, 160) });
     } else {
       if (!active || active.id !== value) throw new Error('Phiên này đã kết thúc');
       rows.find(r => r.id === active.id).stopped = now;
     }
-    await ctx.writeJson(file, rows); return report(rows, now);
+    await writeState(ctx, file, rows); return report(rows, now);
   });
 }
 export default {

@@ -19,6 +19,22 @@
     "vi": {
       "name": "Kiểm tra trích dẫn",
       "description": "Đối chiếu mã trích dẫn trong ghi chú và bản thảo với thư viện."
+    },
+    "zh-CN": {
+      "name": "引用检查",
+      "description": "在笔记和草稿中查找缺失或未读的引用。"
+    },
+    "ja": {
+      "name": "引用チェック",
+      "description": "ノートと下書きから、未登録または未読の引用文献を探します。"
+    },
+    "ko": {
+      "name": "인용 검사",
+      "description": "노트와 초안에서 누락되었거나 읽지 않은 인용 문헌을 찾습니다."
+    },
+    "es": {
+      "name": "Revisión de citas",
+      "description": "Busca citas ausentes o pendientes de lectura en notas y borradores."
     }
   }
 }

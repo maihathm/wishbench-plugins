@@ -17,6 +17,22 @@
     "vi": {
       "name": "Thẻ ôn tập",
       "description": "Ôn tập các thẻ đã đánh dấu trong ghi chú Markdown."
+    },
+    "zh-CN": {
+      "name": "笔记复习卡",
+      "description": "复习笔记中的问答卡片。"
+    },
+    "ja": {
+      "name": "ノートの暗記カード",
+      "description": "ノート内の質問と回答をカードで復習します。"
+    },
+    "ko": {
+      "name": "노트 복습 카드",
+      "description": "노트의 질문과 답을 카드로 복습합니다."
+    },
+    "es": {
+      "name": "Tarjetas de notas",
+      "description": "Repasa tarjetas de preguntas y respuestas de tus notas."
     }
   }
 }

@@ -5,12 +5,15 @@ const messages = {
     "Tổng theo ngày": "Daily totals",
     "Tiến độ bản thảo": "Draft progress",
     "Mục tiêu không hợp lệ": "Enter a whole-number goal from 0 to 100,000,000.",
+    "Dữ liệu không hợp lệ": "Invalid response data.",
     "Chưa có bản thảo.": "No drafts yet.",
     "Mở tệp": "Open file",
     "Kết quả một phần do giới hạn quét.": "Partial results. Some files or matches could not be included.",
     "Lưu": "Save",
     "Mục tiêu tổng số từ": "Total draft word goal",
-    "từ": "words"
+    "từ": "words",
+    "Vượt giới hạn xử lý dữ liệu": "Data exceeds the processing limit.",
+    "Tệp không hợp lệ": "Expected a regular workspace file or directory."
   },
   "zh-CN": {
     "Dữ liệu đang được cập nhật": "正在更新，请稍后重试。",
@@ -18,12 +21,15 @@ const messages = {
     "Tổng theo ngày": "每日总数",
     "Tiến độ bản thảo": "草稿进度",
     "Mục tiêu không hợp lệ": "请输入 0 到 100000000 之间的整数目标。",
+    "Dữ liệu không hợp lệ": "响应数据无效。",
     "Chưa có bản thảo.": "暂无草稿。",
     "Mở tệp": "打开文件",
     "Kết quả một phần do giới hạn quét.": "结果不完整。部分文件或匹配项未包含在内。",
     "Lưu": "保存",
     "Mục tiêu tổng số từ": "草稿总字数目标",
-    "từ": "词"
+    "từ": "词",
+    "Vượt giới hạn xử lý dữ liệu": "数据超出处理上限。",
+    "Tệp không hợp lệ": "需要常规工作区文件或目录。"
   },
   "ja": {
     "Dữ liệu đang được cập nhật": "更新中です。しばらくしてからもう一度お試しください。",
@@ -31,12 +37,15 @@ const messages = {
     "Tổng theo ngày": "日別の合計",
     "Tiến độ bản thảo": "原稿の進捗",
     "Mục tiêu không hợp lệ": "目標を0～100000000の整数で入力してください。",
+    "Dữ liệu không hợp lệ": "応答データが無効です。",
     "Chưa có bản thảo.": "原稿はまだありません。",
     "Mở tệp": "ファイルを開く",
     "Kết quả một phần do giới hạn quét.": "一部の結果のみ表示しています。含まれていないファイルや該当項目があります。",
     "Lưu": "保存",
     "Mục tiêu tổng số từ": "原稿の総語数目標",
-    "từ": "語"
+    "từ": "語",
+    "Vượt giới hạn xử lý dữ liệu": "データの処理上限を超えました。",
+    "Tệp không hợp lệ": "ワークスペース内の通常のファイルまたはディレクトリが必要です。"
   },
   "ko": {
     "Dữ liệu đang được cập nhật": "업데이트 중입니다. 잠시 후 다시 시도하세요.",
@@ -44,12 +53,15 @@ const messages = {
     "Tổng theo ngày": "날짜별 합계",
     "Tiến độ bản thảo": "초안 진행 상황",
     "Mục tiêu không hợp lệ": "목표는 0에서 100000000 사이의 정수로 입력하세요.",
+    "Dữ liệu không hợp lệ": "응답 데이터가 잘못되었습니다.",
     "Chưa có bản thảo.": "초안이 없습니다.",
     "Mở tệp": "파일 열기",
     "Kết quả một phần do giới hạn quét.": "일부 결과만 표시합니다. 빠진 파일이나 일치 항목이 있습니다.",
     "Lưu": "저장",
     "Mục tiêu tổng số từ": "초안 총 단어 수 목표",
-    "từ": "단어"
+    "từ": "단어",
+    "Vượt giới hạn xử lý dữ liệu": "데이터 처리 한도를 초과했습니다.",
+    "Tệp không hợp lệ": "작업 공간의 일반 파일이나 디렉터리가 필요합니다."
   },
   "es": {
     "Dữ liệu đang được cập nhật": "Hay una actualización en curso. Inténtalo de nuevo en breve.",
@@ -57,11 +69,14 @@ const messages = {
     "Tổng theo ngày": "Totales diarios",
     "Tiến độ bản thảo": "Progreso de borradores",
     "Mục tiêu không hợp lệ": "Introduce un objetivo entero entre 0 y 100 000 000.",
+    "Dữ liệu không hợp lệ": "Datos de respuesta no válidos.",
     "Chưa có bản thảo.": "Aún no hay borradores.",
     "Mở tệp": "Abrir archivo",
     "Kết quả một phần do giới hạn quét.": "Resultados parciales. Se han omitido archivos o coincidencias.",
     "Lưu": "Guardar",
     "Mục tiêu tổng số từ": "Objetivo total de palabras",
-    "từ": "palabras"
+    "từ": "palabras",
+    "Vượt giới hạn xử lý dữ liệu": "Los datos superan el límite de procesamiento.",
+    "Tệp không hợp lệ": "Se esperaba un archivo normal o un directorio del espacio de trabajo."
   }
 };

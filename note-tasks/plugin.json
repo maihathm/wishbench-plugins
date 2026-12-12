@@ -17,6 +17,22 @@
     "vi": {
       "name": "Việc trong ghi chú",
       "description": "Ô chưa đánh dấu trong Markdown, kèm tệp và số dòng."
+    },
+    "zh-CN": {
+      "name": "笔记任务",
+      "description": "列出笔记中未完成的任务和对应行号。"
+    },
+    "ja": {
+      "name": "ノートのタスク",
+      "description": "ノート内の未完了のタスクと行番号を一覧表示します。"
+    },
+    "ko": {
+      "name": "노트 작업",
+      "description": "노트의 미완료 작업과 줄 번호를 표시합니다."
+    },
+    "es": {
+      "name": "Tareas de notas",
+      "description": "Enumera las tareas pendientes de las notas con su número de línea."
     }
   }
 }

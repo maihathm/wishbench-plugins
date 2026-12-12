@@ -21,12 +21,12 @@ start('Điểm tin AI', async () => {
   controls.append(field(__('Tìm kiếm'), query), button(__('Cập nhật'), () => refresh()), filters, settings);
   const params = () => ({ q: query.value, cat: cat.value, state: state.value, source: sourcePick.value, window: win.value, sort: sort.value });
   async function ask(itemId) {
-    const prompt = await post('/summary-prompt', { ...params(), itemId, saveNote: save.checked, lang: locale() === 'vi' ? 'vi' : 'en' });
+    const prompt = await post('/summary-prompt', { ...params(), itemId, saveNote: save.checked, lang: locale() });
     await mynas.ask({ title: prompt.title, text: prompt.text });
   }
   async function refresh(id) {
-    const d = await post('/fetch', { window: win.value, sourceId: id });
-    await show(); showStatus(__('Nguồn cập nhật thành công') + ' · ' + d.okCount + '/' + d.checked);
+    await post('/fetch', { window: win.value, sourceId: id });
+    await show();
   }
   const sourceList = el('div');
   function configure(config) {
@@ -61,7 +61,9 @@ start('Điểm tin AI', async () => {
   let seq = 0, timer;
   async function show() {
     const current = ++seq;
-    const data = await get('/items?' + new URLSearchParams(params()));
+    // Literal dots and stars in free-text query values are outside the bridge route grammar.
+    const queryString = new URLSearchParams(params()).toString().replaceAll('.', '%2E').replaceAll('*', '%2A');
+    const data = await get('/items?' + queryString);
     if (current !== seq) return;
     for (const [picker, labels] of [[cat, cats], [state, states]]) {
       for (const o of picker.options) o.text = labels[o.value] + ' (' + (picker === state && o.value === 'all' ? data.counts.new + data.counts.saved + data.counts.dismissed : data.counts[o.value]) + ')';
@@ -79,17 +81,21 @@ start('Điểm tin AI', async () => {
       const actions = el('div'); actions.className = 'actions';
       try {
         const url = new URL(r.url);
-        if (['https:', 'http:'].includes(url.protocol)) {
+        if (url.protocol === 'https:' && !url.username && !url.password) {
           const a = el('a', __('Mở bản gốc')); a.href = url.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; actions.append(a);
         }
       } catch { /* A feed item may have no URL. */ }
       actions.append(button(__('Tóm tắt'), () => ask(r.id)));
       for (const [next, label] of [['saved', __('Lưu vào hộp thư')], [r.state === 'new' ? 'dismissed' : 'new', r.state === 'new' ? __('Bỏ qua') : __('Đánh dấu mới')]]) {
-        if (r.state !== next) actions.append(button(label, async () => { await post('/items/' + encodeURIComponent(r.id) + '/state', { state: next }); await show(); }));
+        if (r.state !== next) actions.append(button(label, async () => { await post('/items/' + encodeURIComponent(r.id) + '/state', { state: next, lang: locale() }); await show(); }));
       }
       row.append(actions);
     }
-    if (data.last) showStatus(__('Lần quét gần nhất') + ' · ' + new Date(data.last.at).toLocaleString(locale()) + ' · ' + data.last.okCount + '/' + data.last.checked);
+    if (data.last) {
+      const errors = data.last.perSource?.filter(s => !s.ok).map(s => s.name + ' · ' + __(s.error)) || [];
+      const summary = __('Lần quét gần nhất') + ' · ' + new Date(data.last.at).toLocaleString(locale()) + ' · ' + data.last.okCount + '/' + data.last.checked;
+      showStatus([summary, ...errors].join(' · '), errors.length > 0);
+    }
   }
   for (const s of [cat, state, sourcePick, win, sort]) s.onchange = () => action(show);
   query.oninput = () => { clearTimeout(timer); timer = setTimeout(() => action(show), 180); };

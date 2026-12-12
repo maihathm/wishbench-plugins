@@ -1,25 +1,33 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { locked, readState } from './state.mjs';
+import { locked, readState, writeState } from './state.mjs';
 
 function instant(value) {
   const s = String(value).trim().replace(/^(\d{4}-\d\d-\d\d) AoE$/i, '$1T23:59:59-12:00');
   const match = /^(\d{4}-\d\d-\d\d)T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/.exec(s);
   const day = match && Date.parse(match[1]);
   if (!match || !Number.isFinite(day) || new Date(day).toISOString().slice(0, 10) !== match[1]) throw new Error('Cần ngày giờ kèm múi giờ hoặc ngày AoE');
-  return new Date(s).toISOString();
+  const utc = new Date(s).toISOString();
+  if (!/^\d{4}-/.test(utc)) throw new Error('Cần ngày giờ kèm múi giờ hoặc ngày AoE');
+  return utc;
 }
-const list = async ctx => (await readState(ctx, '@data/deadlines.json', [])).sort((a, b) => a.at.localeCompare(b.at));
+async function list(ctx) {
+  const rows = await readState(ctx, '@data/deadlines.json', []);
+  const iso = value => typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{3})?Z$/.test(value) && Number.isFinite(Date.parse(value));
+  if (!Array.isArray(rows) || rows.some(r => !r || typeof r.id !== 'string' || !/^[a-z0-9-]{1,64}$/i.test(r.id)
+    || !iso(r.at) || !iso(r.created) || typeof r.title !== 'string' || r.title.length > 200)) throw new Error('Dữ liệu không hợp lệ');
+  return rows.sort((a, b) => a.at.localeCompare(b.at));
+}
 async function add(ctx, when, title) {
   const at = instant(when);
-  title = String(title || '').trim();
+  title = typeof title === 'string' ? title.trim() : '';
   if (!title || title.length > 200) throw new Error('Tên không hợp lệ');
   return locked(ctx, async () => {
     const rows = await list(ctx);
     const old = rows.find(r => r.at === at && r.title === title);
     if (old) return old;
     const row = { id: randomUUID(), at, title, created: new Date().toISOString() };
-    await ctx.writeJson('@data/deadlines.json', [...rows, row]);
+    await writeState(ctx, '@data/deadlines.json', [...rows, row]);
     return row;
   });
 }

@@ -17,6 +17,22 @@
     "vi": {
       "name": "Theo dõi kho mã",
       "description": "Theo dõi bản phát hành và số sao từ bộ nhớ đệm."
+    },
+    "zh-CN": {
+      "name": "仓库追踪",
+      "description": "跟踪 GitHub 仓库的星标数和发布版本。"
+    },
+    "ja": {
+      "name": "リポジトリウォッチ",
+      "description": "GitHub リポジトリのスター数とリリースを追跡します。"
+    },
+    "ko": {
+      "name": "저장소 추적",
+      "description": "GitHub 저장소의 스타와 릴리스를 확인합니다."
+    },
+    "es": {
+      "name": "Seguimiento de repositorios",
+      "description": "Sigue las estrellas y las versiones de repositorios de GitHub."
     }
   },
   "hosts": [
