@@ -1,0 +1,72 @@
+const messages = {
+  "en": {
+    "Tất cả": "All",
+    "Có lỗi khi xử lý": "Couldn’t complete this action",
+    "Mở tệp": "Open file",
+    "Kết quả một phần do giới hạn quét.": "Partial results. Some files or matches could not be included.",
+    "Cập nhật": "Refresh",
+    "Tìm kiếm": "Search",
+    "Mục lục hình và bảng": "Figure and table index",
+    "Hình": "Figures",
+    "Bảng": "Tables",
+    "Hình chưa có chú thích": "Figure without alt text",
+    "Không tìm thấy hình hoặc bảng phù hợp.": "No matching figures or tables.",
+    "Loại": "Type"
+  },
+  "zh-CN": {
+    "Tất cả": "全部",
+    "Có lỗi khi xử lý": "无法完成操作",
+    "Mở tệp": "打开文件",
+    "Kết quả một phần do giới hạn quét.": "结果不完整。部分文件或匹配项未包含在内。",
+    "Cập nhật": "刷新",
+    "Tìm kiếm": "搜索",
+    "Mục lục hình và bảng": "图表索引",
+    "Hình": "图",
+    "Bảng": "表",
+    "Hình chưa có chú thích": "无替代文本的图",
+    "Không tìm thấy hình hoặc bảng phù hợp.": "没有匹配的图表。",
+    "Loại": "类型"
+  },
+  "ja": {
+    "Tất cả": "すべて",
+    "Có lỗi khi xử lý": "操作を完了できませんでした",
+    "Mở tệp": "ファイルを開く",
+    "Kết quả một phần do giới hạn quét.": "一部の結果のみ表示しています。含まれていないファイルや該当項目があります。",
+    "Cập nhật": "更新",
+    "Tìm kiếm": "検索",
+    "Mục lục hình và bảng": "図表索引",
+    "Hình": "図",
+    "Bảng": "表",
+    "Hình chưa có chú thích": "代替テキストのない図",
+    "Không tìm thấy hình hoặc bảng phù hợp.": "該当する図表はありません。",
+    "Loại": "種類"
+  },
+  "ko": {
+    "Tất cả": "전체",
+    "Có lỗi khi xử lý": "작업을 완료할 수 없습니다",
+    "Mở tệp": "파일 열기",
+    "Kết quả một phần do giới hạn quét.": "일부 결과만 표시합니다. 빠진 파일이나 일치 항목이 있습니다.",
+    "Cập nhật": "새로고침",
+    "Tìm kiếm": "검색",
+    "Mục lục hình và bảng": "그림 및 표 색인",
+    "Hình": "그림",
+    "Bảng": "표",
+    "Hình chưa có chú thích": "대체 텍스트가 없는 그림",
+    "Không tìm thấy hình hoặc bảng phù hợp.": "일치하는 그림이나 표가 없습니다.",
+    "Loại": "유형"
+  },
+  "es": {
+    "Tất cả": "Todo",
+    "Có lỗi khi xử lý": "No se pudo completar la acción",
+    "Mở tệp": "Abrir archivo",
+    "Kết quả một phần do giới hạn quét.": "Resultados parciales. Se han omitido archivos o coincidencias.",
+    "Cập nhật": "Actualizar",
+    "Tìm kiếm": "Buscar",
+    "Mục lục hình và bảng": "Índice de figuras y tablas",
+    "Hình": "Figuras",
+    "Bảng": "Tablas",
+    "Hình chưa có chú thích": "Figura sin texto alternativo",
+    "Không tìm thấy hình hoặc bảng phù hợp.": "No hay figuras ni tablas que coincidan.",
+    "Loại": "Tipo"
+  }
+};

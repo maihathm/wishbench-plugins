@@ -10,6 +10,7 @@ import { workspaceFiles, checkWrites, offlineFeeds } from './tests/permissions.m
 import { exercise } from './tests/contracts.mjs';
 
 const permissions = {
+  'figure-index': ['read:notes'], 'tex-references': [],
   'note-tasks': ['read:notes'], deadlines: [], 'note-cards': ['read:notes'], 'experiment-board': ['read:research'],
   'writing-stats': ['read:blog'], 'reading-habit': ['read:papers'], 'related-papers': ['read:papers'],
   'cite-check': ['read:blog', 'read:notes', 'read:papers'], 'focus-timer': [], 'repo-watch': ['net'], 'ai-pulse': ['net', 'write:inbox']

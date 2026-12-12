@@ -1,0 +1,20 @@
+{
+  "id": "tex-references",
+  "name": "Kiểm tra tham chiếu LaTeX",
+  "description": "Đối chiếu nhãn và trích dẫn trong mã LaTeX với các mục BibTeX đã nhập.",
+  "version": "1.0.0",
+  "icon": "book",
+  "permissions": [],
+  "server": "server.mjs",
+  "ui": "ui/index.html",
+  "i18n": {
+    "en": {
+      "name": "LaTeX reference check",
+      "description": "Cross-check labels and citations in pasted LaTeX and BibTeX source."
+    },
+    "vi": {
+      "name": "Kiểm tra tham chiếu LaTeX",
+      "description": "Đối chiếu nhãn và trích dẫn trong mã LaTeX với các mục BibTeX đã nhập."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "figure-index",
+  "name": "Mục lục hình và bảng",
+  "description": "Tìm hình và bảng Markdown theo ghi chú, đề mục và số dòng.",
+  "version": "1.0.0",
+  "icon": "folder",
+  "permissions": [
+    "read:notes"
+  ],
+  "server": "server.mjs",
+  "ui": "ui/index.html",
+  "i18n": {
+    "en": {
+      "name": "Figure and table index",
+      "description": "Find Markdown figures and tables by note, heading and line."
+    },
+    "vi": {
+      "name": "Mục lục hình và bảng",
+      "description": "Tìm hình và bảng Markdown theo ghi chú, đề mục và số dòng."
+    }
+  }
+}

@@ -15,6 +15,8 @@ These plugins for [Wishbench](https://github.com/maihathm/wishbench) were built 
 | [Citation check](cite-check/) | Find missing citations and cited papers with no recorded reading. | Reads notes, blog drafts and paper metadata. The Hub grants access at the area level. |
 | [Focus timer](focus-timer/) | Time a focus session and see the session log and weekly total. | Private plugin data only. |
 | [Repository watch](repo-watch/) | Follow GitHub stars and releases, including while offline. | Contacts only GitHub’s API. Repository names and cached results stay in private plugin data. |
+| [LaTeX reference check](tex-references/) | Check a pasted manuscript for missing references and duplicate keys, with line numbers. | Processes pasted LaTeX and BibTeX on the Hub with zero permissions. |
+| [Figure and table index](figure-index/) | Find Markdown figures and tables by heading, title or note, then open the source. | Reads notes. Image destinations are never loaded. |
 
 Plugin data lives under `plugins/_data/<id>/` in the workspace. The UI follows the Hub’s language and theme. Manifests have English and Vietnamese names and descriptions. Plugin controls also have Chinese, Japanese, Korean and Spanish translations.
 
