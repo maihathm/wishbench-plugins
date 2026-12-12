@@ -19,6 +19,7 @@ const root = path.join(tmp, 'workspace');
 const shots = path.resolve(process.argv[3] || path.join(tmp, 'screens'));
 const names = {};
 const commands = {
+  'tex-references': ['check', '\\ref{fig:loss}'], 'figure-index': ['list'],
   'ai-pulse': ['top'], 'note-tasks': ['list'], deadlines: ['ics'], 'note-cards': ['due'],
   'experiment-board': ['results'], 'writing-stats': ['stats'], 'reading-habit': ['stats'],
   'related-papers': ['related', 'one (review)'], 'cite-check': ['scan'], 'focus-timer': ['status'], 'repo-watch': ['list']
@@ -139,6 +140,10 @@ try {
         await page.route(api, route => route.fulfill({ status: 503, json: { error: 'Fixture unavailable' } }));
         await page.goto(base + '/#/plugins/' + id);
         await page.reload();
+        if (id === 'tex-references') {
+          await f.getByLabel('LaTeX source').fill('Fixture draft');
+          await f.getByRole('button', { name: 'Check draft' }).click();
+        }
         await f.locator('#status.error').filter({ hasText: 'Fixture unavailable' }).waitFor();
         await page.unroute(api);
       }
@@ -147,7 +152,7 @@ try {
     await context.close();
   }
   assert.deepEqual(errors, []);
-  console.log('11 approved plugins, 11 CLI commands, 88 screenshots in', shots);
+  console.log(Object.keys(commands).length, 'approved plugins with CLI and iframe checks. Screenshots in', shots);
 } finally {
   try { await browser?.close(); } finally {
     if (server && server.exitCode === null && server.signalCode === null) {
@@ -180,6 +185,25 @@ async function use(id, f, page) {
       await page.locator('#agentPickDlg .dlgprompt').waitFor();
       assert.match(await page.locator('#agentPickDlg .dlgprompt').innerText(), /Reproducing the baseline/);
       await page.locator('#agentPickDlg #dlgNo').click();
+      break;
+    case 'tex-references':
+      await f.getByLabel('LaTeX source').fill(String.raw`\ref{<img/src=x>} \citep{lee}`);
+      await f.getByLabel('BibTeX source').fill('@article{lee, title={Test}}');
+      await button('Check draft').click();
+      await f.getByText('Missing label · <img/src=x>', { exact: true }).waitFor();
+      assert.equal(await f.locator('#results img').count(), 0);
+      await f.getByLabel('LaTeX source').fill(String.raw`\label{ok} \ref{ok}`);
+      await button('Check draft').click();
+      await f.getByText('No reference issues found in the supplied source.').waitFor();
+      break;
+    case 'figure-index':
+      await f.getByLabel('Type', { exact: true }).selectOption('table');
+      await f.getByLabel('Search', { exact: true }).fill('ablation');
+      await f.getByText('Model · Score', { exact: true }).waitFor();
+      assert.equal(await f.locator('article').count(), 1);
+      await button('Open file').click();
+      await page.waitForURL('**/#/files/**');
+      assert.ok(decodeURIComponent(new URL(page.url()).hash).endsWith('/notes/results/ablation.md'));
       break;
     case 'note-tasks': case 'cite-check':
       assert.match(await f.locator('#status').innerText(), /Partial results/);

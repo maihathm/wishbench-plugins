@@ -175,6 +175,46 @@
       "hosts": []
     },
     {
+      "id": "figure-index",
+      "name": "Mục lục hình và bảng",
+      "description": "Tìm hình và bảng Markdown theo ghi chú, đề mục và số dòng.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "figure-index",
+      "version": "1.0.0",
+      "permissions": [
+        "read:notes"
+      ],
+      "sha256": "15be4dd86ac1781afb3b6d156fa5986cbb1bcd407f2247a96fa167ec35df91b2",
+      "i18n": {
+        "en": {
+          "name": "Figure and table index",
+          "description": "Find Markdown figures and tables by note, heading and line."
+        },
+        "vi": {
+          "name": "Mục lục hình và bảng",
+          "description": "Tìm hình và bảng Markdown theo ghi chú, đề mục và số dòng."
+        },
+        "zh-CN": {
+          "name": "图表索引",
+          "description": "在笔记中按标题、题注和行号查找 Markdown 图表。"
+        },
+        "ja": {
+          "name": "図表索引",
+          "description": "ノートの見出しや行番号から Markdown の図表を探します。"
+        },
+        "ko": {
+          "name": "그림 및 표 색인",
+          "description": "노트의 제목과 줄 번호로 마크다운 그림과 표를 찾습니다."
+        },
+        "es": {
+          "name": "Índice de figuras y tablas",
+          "description": "Encuentra figuras y tablas Markdown por nota, encabezado y línea."
+        }
+      },
+      "hosts": []
+    },
+    {
       "id": "focus-timer",
       "name": "Đồng hồ tập trung",
       "description": "Hẹn giờ tập trung và xem tổng thời gian trong tuần.",
@@ -413,6 +453,44 @@
       "hosts": [
         "api.github.com"
       ]
+    },
+    {
+      "id": "tex-references",
+      "name": "Kiểm tra tham chiếu LaTeX",
+      "description": "Đối chiếu nhãn và trích dẫn trong mã LaTeX với các mục BibTeX đã nhập.",
+      "author": "maihathm",
+      "repo": "maihathm/wishbench-plugins",
+      "path": "tex-references",
+      "version": "1.0.0",
+      "permissions": [],
+      "sha256": "d430c366a76e0d8ae3c83d0f98e245a446512c2cabd8a22bffd91f138631823b",
+      "i18n": {
+        "en": {
+          "name": "LaTeX reference check",
+          "description": "Cross-check labels and citations in pasted LaTeX and BibTeX source."
+        },
+        "vi": {
+          "name": "Kiểm tra tham chiếu LaTeX",
+          "description": "Đối chiếu nhãn và trích dẫn trong mã LaTeX với các mục BibTeX đã nhập."
+        },
+        "zh-CN": {
+          "name": "LaTeX 引用检查",
+          "description": "核对粘贴的 LaTeX 和 BibTeX 源码中的标签和引用。"
+        },
+        "ja": {
+          "name": "LaTeX 参照チェック",
+          "description": "貼り付けた LaTeX と BibTeX のラベルと引用を照合します。"
+        },
+        "ko": {
+          "name": "LaTeX 참조 검사",
+          "description": "붙여넣은 LaTeX 및 BibTeX 소스의 레이블과 인용을 대조합니다."
+        },
+        "es": {
+          "name": "Comprobación de referencias LaTeX",
+          "description": "Comprueba las etiquetas y citas del código LaTeX y BibTeX pegado."
+        }
+      },
+      "hosts": []
     },
     {
       "id": "writing-stats",

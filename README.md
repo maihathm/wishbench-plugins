@@ -15,8 +15,10 @@ These plugins for [Wishbench](https://github.com/maihathm/wishbench) were built 
 | [Citation check](cite-check/) | Find missing citations and cited papers with no recorded reading. | Reads notes, blog drafts and paper metadata. The Hub grants access at the area level. |
 | [Focus timer](focus-timer/) | Time a focus session and see the session log and weekly total. | Private plugin data only. |
 | [Repository watch](repo-watch/) | Follow GitHub stars and releases, including while offline. | Contacts only GitHub’s API. Refresh sends the owner/repository in the request path. Measurements are cached privately. |
+| [LaTeX reference check](tex-references/) | Check a pasted manuscript for missing references and duplicate keys, with line numbers. | Processes pasted LaTeX and BibTeX on the Hub with zero permissions. |
+| [Figure and table index](figure-index/) | Find Markdown figures and tables by heading, title or note, then open the source. | Reads notes. Image destinations are never loaded. |
 
-Plugin data lives under `plugins/_data/<id>/` in the workspace. The UI follows the Hub’s language and theme. Each plugin’s README describes its local reads, writes and outbound data. Manifests and controls support English, Vietnamese, Simplified Chinese, Japanese, Korean and Spanish. The nine plugins without network permission process data locally.
+Plugin data lives under `plugins/_data/<id>/` in the workspace. The UI follows the Hub’s language and theme. Each plugin’s README describes its local reads, writes and outbound data. Manifests and controls support English, Vietnamese, Simplified Chinese, Japanese, Korean and Spanish. The eleven plugins without network permission process data locally.
 
 Workspace scans allow four seconds, 3,000 directory entries and 4 MiB per scan. Individual Markdown, metadata and experiment files have a 256 KiB limit. Related Papers allows 64 KiB per paper note. Markdown scanners flag partial results for oversized files or lines longer than 8,192 characters. The paper library and experiment board show an error if their scan exceeds a limit. Private JSON files have an 8 MiB read and write limit.
 
@@ -99,7 +101,7 @@ Add new Vietnamese strings to the five dictionaries in `public/i18n/`, then run 
 
 ## Registry handoff
 
-`registry-draft.json` contains the reviewed package hashes and host lists. After pushing, check out the published revision and generate release entries with the Hub's registry tool. Compare all eleven hashes with the draft and use the published commit in the market entries.
+`registry-draft.json` contains the reviewed package hashes and host lists. After pushing, check out the published revision and generate release entries with the Hub's registry tool. Compare all thirteen hashes with the draft and use the published commit in the market entries.
 
 ```sh
 node ../whub/research-hub/tools/registry.mjs . HEAD maihathm/wishbench-plugins

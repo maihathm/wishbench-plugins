@@ -39,6 +39,7 @@ export async function seed(root) {
     'papers/one/meta.yaml': JSON.stringify({ title: 'Selective scan', year: 2023, tags: ['ssm'], status: 'todo', url: 'https://arxiv.org/abs/2201.12345' }),
     'papers/two/meta.yaml': JSON.stringify({ title: 'Scan kernels', year: 2024, tags: ['ssm'], status: 'done', last_read: '2028-02-29' }),
     'notes/plan.md': '- [ ] Verify the benchmark\n- [card:scan] Rule :: Sum\nSee arXiv:2201.12345 and @none',
+    'notes/results/ablation.md': '# Ablation\n![Validation loss](figures/loss.png)\n\nModel | Score\n--- | ---:\nBaseline | 95',
     'blog/_drafts/post.md': 'Two words',
     'research/lab/status.json': JSON.stringify({ ideas: [{ id: 'A', status: 'kill', result: 'baseline wins' }] })
   })) {

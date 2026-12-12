@@ -9,6 +9,53 @@ export async function exercise(id, mod, ctx) {
   };
   const route = (name, body = {}, query = {}) => plugin.routes[name]({ body, query, params: {} }, ctx);
   switch (id) {
+    case 'tex-references': {
+      const tex = String.raw`\ref{fig:loss} \citep[see][p. 2]{one,two}
+\label{fig:loss} \label{fig:loss} % \cite{example}
+\nocite{*} \begin{lstlisting}\cite{sample}\end{lstlisting}
+\ref
+  {sec:appendix} \verb*|\ref{example}|`;
+      const bib = '@string{x="unused"}\r\n@article(one, title={Nested @misc{two, title={X}}})\r\n@book{one, title="T"}';
+      const report = await route('POST /check', { tex, bib });
+      assert.deepEqual(await run('check', tex, bib), report);
+      assert.deepEqual(report.rows.map(r => [r.kind, r.source, r.line, r.key]), [
+        ['missing-entry', 'tex', 1, 'two'], ['duplicate-label', 'tex', 2, 'fig:loss'],
+        ['missing-label', 'tex', 4, 'sec:appendix'], ['duplicate-entry', 'bib', 3, 'one']
+      ]);
+      assert.equal((await run('check', String.raw`\ref{__proto__}\label{__proto__}`)).total, 0);
+      assert.deepEqual((await run('check', 'Test', '@misc{,bad\n')).rows.map(r => r.kind), ['bib-key', 'bib-unclosed']);
+      assert.throws(() => route('POST /check', { tex: [] }), { status: 400 });
+      assert.throws(() => run('check', '文'.repeat(90000)), { status: 413 });
+      const many = await run('check', '\\cite{x}\n'.repeat(201));
+      assert.equal(many.total, 201);
+      assert.equal(many.rows.length, 200);
+      break;
+    }
+    case 'figure-index': {
+      const report = await route('GET /index');
+      assert.deepEqual(await run('list'), report);
+      assert.deepEqual(report, { partial: false, rows: [
+        { file: 'notes/results/ablation.md', kind: 'figure', title: 'Validation loss', heading: 'Ablation', line: 2 },
+        { file: 'notes/results/ablation.md', kind: 'table', title: 'Model · Score', heading: 'Ablation', line: 4 }
+      ] });
+      const fixture = [
+        '---', '![skip](x)', '---', '<!--', '![](x)', '-->', '    ![](x)',
+        '~~~~', '```', '![sample](x)', '```', '~~~~', '![<svg/onload=x>][plot]',
+        'A\\|B | C', ':--- | ---:', '![a](x) and ![b](y)', 'A | B', '--- | --- | ---'
+      ].join('\r\n');
+      const fake = {
+        list: () => [{ name: 'big.md', size: 262145 }, { name: '../outside.md', size: 7 }, { name: 'x.md', size: fixture.length }],
+        read: file => { assert.equal(file, 'notes/x.md'); return fixture; }
+      };
+      const partial = await plugin.commands.list.run([], fake);
+      assert.equal(partial.partial, true);
+      assert.deepEqual(partial.rows.map(r => [r.title, r.line]), [['<svg/onload=x>', 13], ['A\\|B · C', 14]]);
+      fake.read = () => '![plot](x)\n'.repeat(251);
+      const capped = await plugin.commands.list.run([], fake);
+      assert.equal(capped.rows.length, 250);
+      assert.equal(capped.partial, true);
+      break;
+    }
     case 'note-tasks': {
       const rows = await route('GET /tasks');
       assert.equal(rows.rows[0].line, 1); assert.equal(rows.partial, false);

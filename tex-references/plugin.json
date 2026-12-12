@@ -1,0 +1,36 @@
+{
+  "id": "tex-references",
+  "name": "Kiểm tra tham chiếu LaTeX",
+  "description": "Đối chiếu nhãn và trích dẫn trong mã LaTeX với các mục BibTeX đã nhập.",
+  "version": "1.0.0",
+  "icon": "book",
+  "permissions": [],
+  "server": "server.mjs",
+  "ui": "ui/index.html",
+  "i18n": {
+    "en": {
+      "name": "LaTeX reference check",
+      "description": "Cross-check labels and citations in pasted LaTeX and BibTeX source."
+    },
+    "vi": {
+      "name": "Kiểm tra tham chiếu LaTeX",
+      "description": "Đối chiếu nhãn và trích dẫn trong mã LaTeX với các mục BibTeX đã nhập."
+    },
+    "zh-CN": {
+      "name": "LaTeX 引用检查",
+      "description": "核对粘贴的 LaTeX 和 BibTeX 源码中的标签和引用。"
+    },
+    "ja": {
+      "name": "LaTeX 参照チェック",
+      "description": "貼り付けた LaTeX と BibTeX のラベルと引用を照合します。"
+    },
+    "ko": {
+      "name": "LaTeX 참조 검사",
+      "description": "붙여넣은 LaTeX 및 BibTeX 소스의 레이블과 인용을 대조합니다."
+    },
+    "es": {
+      "name": "Comprobación de referencias LaTeX",
+      "description": "Comprueba las etiquetas y citas del código LaTeX y BibTeX pegado."
+    }
+  }
+}
